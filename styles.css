@@ -19,6 +19,8 @@
   --musgo: #005534;
   --glow: #111111;
   --intemperie: #a01e1a;
+  --espora: #0a4f58;
+  --lente: #16386b;
   --mint: #9dffc8;
   --glow-bg-dim: 0.35;
   --font-display: "Analo Grotesk", "Arial Narrow", "Helvetica Neue", sans-serif;
@@ -673,13 +675,110 @@ a:focus-visible {
   margin: 0;
 }
 
-.disk-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
+.disk-carousel {
+  display: flex;
+  flex-direction: column;
   width: min(100%, 1280px);
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   margin: 0 auto;
+  overflow: hidden;
+}
+
+.disk-carousel__viewport {
+  flex: 1 1 auto;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.disk-carousel__bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
   gap: 16px;
+  padding: 6px 0 2px;
+}
+
+.disk-carousel.is-paged .disk-carousel__bar {
+  display: flex;
+}
+
+.disk-carousel__nav {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.disk-carousel__nav ion-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.disk-carousel__nav:hover:not(:disabled),
+.disk-carousel__nav:focus-visible:not(:disabled) {
+  color: var(--paper);
+}
+
+.disk-carousel__nav:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.disk-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.disk-carousel__dot {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: rgba(236, 233, 223, 0.28);
+  cursor: pointer;
+}
+
+.disk-carousel__dot[aria-current="true"] {
+  background: var(--paper);
+}
+
+.disk-grid {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  transform: translateX(calc(var(--page, 0) * -100%));
+  transition: transform 480ms var(--ease-out);
+}
+
+.disk-page {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+.disk-page > .project {
+  flex: 0 0 calc(100% / 3);
+  width: calc(100% / 3);
+  max-width: calc(100% / 3);
 }
 
 .project {
@@ -688,8 +787,10 @@ a:focus-visible {
   --drag-y: 0px;
   position: relative;
   display: grid;
+  align-content: center;
   justify-items: center;
   gap: 18px;
+  width: 100%;
   min-width: 0;
   touch-action: none;
   transition:
@@ -697,16 +798,34 @@ a:focus-visible {
     filter 380ms ease;
 }
 
+.project:hover,
+.project:focus-within {
+  z-index: 7;
+}
+
 .project--musgo {
   --disk-color: var(--musgo);
+  --angle: -7deg;
 }
 
 .project--glow {
   --disk-color: var(--glow);
+  --angle: 3deg;
 }
 
 .project--intemperie {
   --disk-color: var(--intemperie);
+  --angle: -3deg;
+}
+
+.project--espora {
+  --disk-color: var(--espora);
+  --angle: 6deg;
+}
+
+.project--lente {
+  --disk-color: var(--lente);
+  --angle: -5deg;
 }
 
 .disk {
@@ -729,8 +848,8 @@ a:focus-visible {
   );
   position: relative;
   display: grid;
-  width: min(72%, 265px);
-  min-width: 160px;
+  width: min(100%, 265px);
+  min-width: 0;
   aspect-ratio: 592 / 616;
   place-items: center;
   border: 0;
@@ -755,18 +874,6 @@ a:focus-visible {
   cursor: grabbing;
   transition: none;
   filter: brightness(1.05);
-}
-
-.project:nth-child(1) .disk {
-  --angle: -9deg;
-}
-
-.project:nth-child(2) .disk {
-  --angle: 3deg;
-}
-
-.project:nth-child(3) .disk {
-  --angle: 10deg;
 }
 
 .disk__shadow {
@@ -899,6 +1006,30 @@ a:focus-visible {
   object-fit: cover;
   object-position: center 42%;
   transform: scale(1.04);
+}
+
+.project--espora .disk__sticker {
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.project--espora .disk__sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+.project--lente .disk__sticker {
+  background: #000;
+}
+
+.project--lente .disk__sticker img {
+  object-fit: cover;
+  object-position: center 46%;
+  transform: scale(1.08);
 }
 
 
@@ -1356,7 +1487,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(72%, 265px);
+  width: min(100%, 265px);
   border-top: 1px solid var(--line);
   padding-top: 10px;
 }
@@ -1605,6 +1736,16 @@ a:focus-visible {
   margin: 0;
 }
 
+.drive__detail a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.drive__detail a:hover {
+  color: var(--green);
+}
+
 .drive__links {
   display: flex;
   flex-wrap: wrap;
@@ -1619,8 +1760,20 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.drive__links a:hover {
+.drive__links a:hover,
+.drive__screenshot:hover {
   color: var(--green);
+}
+
+.drive__screenshot {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .drive__media {
@@ -1660,6 +1813,18 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.drive__video-grid--stills {
+  grid-template-columns: 1fr;
+}
+
+.drive__still {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .video-lightbox {
   width: min(1240px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
@@ -1678,7 +1843,7 @@ a:focus-visible {
 
 .video-lightbox__shell {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   gap: 10px;
   height: 100%;
   min-height: 0;
@@ -1724,13 +1889,19 @@ a:focus-visible {
   background: #000;
 }
 
-.video-lightbox__video {
+.video-lightbox__video,
+.video-lightbox__still {
   display: block;
   width: 100%;
   height: 100%;
   max-height: calc(100svh - 120px);
   object-fit: contain;
   background: #000;
+}
+
+.video-lightbox__still[hidden],
+.video-lightbox__video[hidden] {
+  display: none;
 }
 
 .video-lightbox__nav {
@@ -1768,6 +1939,31 @@ a:focus-visible {
   letter-spacing: 0.12em;
   text-align: center;
   text-transform: uppercase;
+}
+
+.video-lightbox__caption {
+  margin: -4px 0 0;
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.video-lightbox__caption[hidden] {
+  display: none;
+}
+
+.drive__shot {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.drive__shot figcaption {
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
 }
 
 .drive__hint {
@@ -1826,19 +2022,41 @@ a:focus-visible {
   opacity: 0;
 }
 
+/* Dialog backdrops do not cover the WebGL frame, so a real scrim paints
+   the dim. The about panel uses the same overlay as an open project. */
+body:has(#video-lightbox[open]) .glow-bg,
+body:has(#video-lightbox[open]) .glow-bg__veil,
+body:has(#video-lightbox[open]) .crt,
+body:has(#video-lightbox[open]) .noise {
+  visibility: hidden;
+}
+
+body:has(dialog[open])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  pointer-events: none;
+}
+
+body:has(#about-modal[open])::before {
+  background: rgba(0, 0, 0, 0.72);
+}
+
 .modal {
-  width: min(920px, calc(100vw - 36px));
+  width: min(760px, calc(100vw - 36px));
   max-height: min(860px, calc(100svh - 36px));
   margin: auto;
   border: 1px solid var(--paper);
   padding: 0;
-  background: #070707;
+  background-color: #070707;
   color: var(--paper);
   box-shadow: 18px 18px 0 rgba(255, 255, 255, 0.055);
 }
 
 .modal::backdrop {
-  background: rgba(0, 0, 0, 0.78);
+  background-color: transparent;
 }
 
 .modal__window {
@@ -1846,6 +2064,7 @@ a:focus-visible {
   max-height: inherit;
   flex-direction: column;
   min-height: 0;
+  background-color: #070707;
 }
 
 .modal__header {
@@ -1854,7 +2073,8 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-  padding: 16px 20px;
+  padding: 12px 20px;
+  background-color: #070707;
 }
 
 .modal__header p {
@@ -1877,7 +2097,8 @@ a:focus-visible {
 
 .modal__body {
   overflow: auto;
-  padding: clamp(25px, 5vw, 52px);
+  padding: 18px 20px 14px;
+  background-color: #070707;
   font-size: 14px;
   line-height: 1.75;
 }
@@ -1889,9 +2110,9 @@ a:focus-visible {
 .modal__body--about {
   font-size: 13px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 40px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
 }
 
 .modal__copy {
@@ -1915,6 +2136,11 @@ a:focus-visible {
 
 .modal__portrait {
   position: relative;
+  justify-self: end;
+  align-self: start;
+  width: calc(440px * 2 / 3);
+  aspect-ratio: 2 / 3;
+  max-height: 440px;
   margin: 0;
   min-height: 0;
   overflow: hidden;
@@ -1929,8 +2155,8 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .modal__portrait img {
@@ -1943,8 +2169,8 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 18px;
   border-top: 1px solid var(--line);
-  margin-top: 8px;
-  padding-top: 18px;
+  margin-top: 4px;
+  padding-top: 12px;
 }
 
 .modal__socials a {
@@ -2188,11 +2414,71 @@ a:focus-visible {
     --drag-y: 0px !important;
   }
 
+  .disk-carousel {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .disk-carousel__viewport {
+    overflow: visible;
+    height: auto;
+  }
+
+  .disk-carousel__bar,
+  .disk-carousel.is-paged .disk-carousel__bar {
+    display: none;
+  }
+
   .disk-grid,
   .md-grid {
+    display: grid;
+    position: static;
+    height: auto;
+    min-height: auto;
     grid-template-columns: 1fr;
     gap: 42px;
     padding: 36px 0 56px;
+    transform: none;
+  }
+
+  .disk-page {
+    display: contents;
+  }
+
+  .disk-grid > .project,
+  .disk-page > .project {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    z-index: auto;
+    flex: none;
+    width: auto;
+    max-width: none;
+    --angle: -4deg;
+  }
+
+  .project--musgo {
+    --angle: -5deg;
+  }
+
+  .project--glow {
+    --angle: 4deg;
+  }
+
+  .project--intemperie {
+    --angle: -3deg;
+  }
+
+  .project--espora {
+    --angle: 5deg;
+  }
+
+  .project--lente {
+    --angle: -4deg;
   }
 
   .disk,
@@ -2203,18 +2489,6 @@ a:focus-visible {
   .minidisc,
   .release__meta {
     width: min(64vw, 240px);
-  }
-
-  .project:nth-child(1) .disk {
-    --angle: -5deg;
-  }
-
-  .project:nth-child(2) .disk {
-    --angle: 4deg;
-  }
-
-  .project:nth-child(3) .disk {
-    --angle: -3deg;
   }
 
   .archive__footer {
@@ -2233,8 +2507,10 @@ a:focus-visible {
 
   .modal__portrait {
     order: -1;
-    min-height: 220px;
-    max-height: 280px;
+    justify-self: stretch;
+    width: 100%;
+    min-height: 0;
+    max-height: none;
   }
 
   .modal__socials {
@@ -2282,11 +2558,6 @@ a:focus-visible {
 
   .archive__intro {
     padding: 8px 0;
-  }
-
-  .disk,
-  .project__meta {
-    width: min(55%, 250px);
   }
 }
 

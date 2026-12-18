@@ -25,7 +25,7 @@ export const KNOWN_APPS = [
     id: 'lente',
     name: 'LENTES',
     dirNames: ['lente', 'lentes'],
-    remote: null
+    remote: 'https://lentes.luminode.studio/'
   }
 ]
 

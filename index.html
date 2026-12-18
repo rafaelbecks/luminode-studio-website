@@ -82,7 +82,7 @@
       <section class="archive" aria-labelledby="archive-title" inert>
         <header class="archive__header">
           <div>
-            <p class="archive__index">LNS / ARCHIVE / LS-001—003</p>
+            <p class="archive__index">LNS / ARCHIVE / LS-001—005</p>
             <h2 id="archive-title">
               <button
                 class="archive__brand js-home"
@@ -121,12 +121,10 @@
         <div class="archive__intro">
         </div>
 
+        <div class="disk-carousel" aria-roledescription="carousel" aria-label="Creative projects">
+          <div class="disk-carousel__viewport">
         <div class="disk-grid" role="list">
-          <article
-            class="project project--musgo"
-            role="listitem"
-            data-angle="-9"
-          >
+          <article class="project project--musgo" role="listitem">
             <button
               class="disk js-select"
               type="button"
@@ -148,11 +146,7 @@
             </div>
           </article>
 
-          <article
-            class="project project--glow"
-            role="listitem"
-            data-angle="3"
-          >
+          <article class="project project--glow" role="listitem">
             <button
               class="disk js-select"
               type="button"
@@ -174,11 +168,7 @@
             </div>
           </article>
 
-          <article
-            class="project project--intemperie"
-            role="listitem"
-            data-angle="10"
-          >
+          <article class="project project--intemperie" role="listitem">
             <button
               class="disk js-select"
               type="button"
@@ -200,6 +190,60 @@
             </div>
           </article>
 
+          <article class="project project--espora" role="listitem">
+            <button
+              class="disk js-select"
+              type="button"
+              data-project="espora"
+              aria-label="Select ESPORA"
+            >
+              <span class="disk__shadow" aria-hidden="true"></span>
+              <span class="disk__shell" aria-hidden="true">
+                <img class="disk__art" src="/diskette.svg" alt="" draggable="false" />
+                <span class="disk__tint"></span>
+              </span>
+              <span class="disk__sticker" aria-hidden="true">
+                <img src="/brands/espora.png" alt="" draggable="false" />
+              </span>
+            </button>
+            <div class="project__meta">
+              <p><span>LS-004</span> ESPORA</p>
+            </div>
+          </article>
+
+          <article class="project project--lente" role="listitem">
+            <button
+              class="disk js-select"
+              type="button"
+              data-project="lente"
+              data-url="https://lentes.luminode.studio/"
+              aria-label="Select LENTES"
+            >
+              <span class="disk__shadow" aria-hidden="true"></span>
+              <span class="disk__shell" aria-hidden="true">
+                <img class="disk__art" src="/diskette.svg" alt="" draggable="false" />
+                <span class="disk__tint"></span>
+              </span>
+              <span class="disk__sticker" aria-hidden="true">
+                <img src="/brands/lentes.jpg" alt="" draggable="false" />
+              </span>
+            </button>
+            <div class="project__meta">
+              <p><span>LS-005</span> LENTES</p>
+            </div>
+          </article>
+
+        </div>
+          </div>
+          <div class="disk-carousel__bar">
+            <button class="disk-carousel__nav js-disk-prev" type="button" aria-label="Previous projects">
+              <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+            </button>
+            <div class="disk-carousel__dots js-disk-dots" role="tablist" aria-label="Project pages"></div>
+            <button class="disk-carousel__nav js-disk-next" type="button" aria-label="Next projects">
+              <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
         </div>
 
         <footer class="archive__footer">
@@ -719,7 +763,7 @@
                 src="/me.jpg"
                 alt="Rafael Becerra"
                 width="1200"
-                height="800"
+                height="1800"
                 loading="lazy"
                 decoding="async"
               />
@@ -796,6 +840,7 @@
               playsinline
               preload="metadata"
             ></video>
+            <img class="video-lightbox__still js-video-lightbox-still" alt="" hidden />
           </div>
           <button
             class="video-lightbox__nav video-lightbox__nav--next js-video-lightbox-next"
@@ -806,6 +851,7 @@
           </button>
         </div>
         <p class="video-lightbox__index js-video-lightbox-index" aria-live="polite"></p>
+        <p class="video-lightbox__caption js-video-lightbox-caption" hidden></p>
       </div>
     </dialog>
 

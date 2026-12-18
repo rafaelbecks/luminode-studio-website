@@ -58,6 +58,72 @@ const projects = {
       "/projects/intemperie/videos/exploracion-03.mp4",
     ],
   },
+  espora: {
+    index: "LS-004 / PHOTOGRAMMETRY",
+    code: "LS-004",
+    title: "ESPORA",
+    description:
+      "A photogrammetry app for macOS. Reconstruct objects based on images and videos.",
+    detail: [
+      [
+        "It uses RealityKit. You can take a folder of photos or a video, extract frames, and create 3D models that can then be opened in ",
+        { text: "MUSGO", project: "musgo" },
+        ".",
+      ],
+    ],
+    repo: "https://github.com/rafaelbecks/espora",
+    download: "https://github.com/rafaelbecks/espora/releases",
+    stills: [
+      {
+        src: "/projects/espora/screen.jpg",
+        alt: "ESPORA turning a folder of photos into a USDZ and previewing the vessel",
+      },
+      {
+        src: "/projects/espora/plow.jpg",
+        alt: "ESPORA reconstructing a plow from a folder of photos",
+      },
+      {
+        src: "/projects/espora/jaw-metal.jpg",
+        alt: "A jaw reconstructed from photos and opened in MUSGO",
+        caption: "objects rendered in MUSGO",
+      },
+      {
+        src: "/projects/espora/jaw-blue.jpg",
+        alt: "The same jaw rendered in MUSGO",
+        caption: "objects rendered in MUSGO",
+      },
+      {
+        src: "/projects/espora/growth.jpg",
+        alt: "An organic form rendered in MUSGO",
+        caption: "objects rendered in MUSGO",
+      },
+    ],
+  },
+  lente: {
+    index: "LS-005 / VIDEO MIXER",
+    code: "LS-005",
+    title: "LENTES",
+    description:
+      "A real-time video mixer.\nMix up to 3 channels and compose with effects, all on the GPU.",
+    detail:
+      "Each channel can be a camera, a video, a still image, a colour, a test pattern, or a shader. Show one, crossfade between them, or blend them, then stack effects in any order. LFOs can keep the picture moving.",
+    url: "https://lentes.luminode.studio/",
+    repo: "https://github.com/rafaelbecks/lentes",
+    stills: [
+      {
+        src: "/projects/lentes/chroma.jpg",
+        alt: "LENTES blending a shader and a photo through chromatic aberration",
+      },
+      {
+        src: "/projects/lentes/trail.jpg",
+        alt: "LENTES displacing a camera image into a moving trail",
+      },
+      {
+        src: "/projects/lentes/blur.jpg",
+        alt: "LENTES running a blue image through chroma, mask, and glass",
+      },
+    ],
+  },
 };
 
 const releases = {
@@ -123,6 +189,8 @@ const driveLinks = document.querySelector(".js-drive-links");
 const driveMedia = document.querySelector(".js-drive-media");
 const driveSpacerEl = document.querySelector(".js-drive-spacer");
 const lightboxVideo = videoLightbox?.querySelector(".js-video-lightbox-video");
+const lightboxStill = videoLightbox?.querySelector(".js-video-lightbox-still");
+const lightboxCaption = videoLightbox?.querySelector(".js-video-lightbox-caption");
 const lightboxIndex = videoLightbox?.querySelector(".js-video-lightbox-index");
 const lightboxPrev = videoLightbox?.querySelector(".js-video-lightbox-prev");
 const lightboxNext = videoLightbox?.querySelector(".js-video-lightbox-next");
@@ -373,6 +441,8 @@ function detailParagraphs(detail) {
 }
 
 let lightboxPlaylist = [];
+let lightboxStills = [];
+let lightboxMode = "video";
 let lightboxIndexPos = 0;
 
 function setDrivePreviewsPaused(paused) {
@@ -385,9 +455,14 @@ function setDrivePreviewsPaused(paused) {
   });
 }
 
+function lightboxCount() {
+  return lightboxMode === "still" ? lightboxStills.length : lightboxPlaylist.length;
+}
+
 function updateLightboxNav() {
-  const total = lightboxPlaylist.length;
+  const total = lightboxCount();
   if (lightboxIndex) {
+    lightboxIndex.hidden = total < 2;
     lightboxIndex.textContent = total ? `${lightboxIndexPos + 1} / ${total}` : "";
   }
   const multi = total > 1;
@@ -395,8 +470,30 @@ function updateLightboxNav() {
   if (lightboxNext) lightboxNext.hidden = !multi;
 }
 
+function clearLightboxStill() {
+  if (lightboxCaption) {
+    lightboxCaption.hidden = true;
+    lightboxCaption.textContent = "";
+  }
+  if (!lightboxStill) return;
+  lightboxStill.hidden = true;
+  lightboxStill.removeAttribute("src");
+  lightboxStill.alt = "";
+}
+
+function clearLightboxVideo() {
+  lightboxVideo?.pause();
+  if (!lightboxVideo) return;
+  lightboxVideo.hidden = false;
+  lightboxVideo.removeAttribute("src");
+  lightboxVideo.load();
+}
+
 function showLightboxVideo(index, { autoplay = true } = {}) {
   if (!lightboxVideo || !lightboxPlaylist.length) return;
+  lightboxMode = "video";
+  clearLightboxStill();
+  lightboxVideo.hidden = false;
   lightboxIndexPos =
     ((index % lightboxPlaylist.length) + lightboxPlaylist.length) %
     lightboxPlaylist.length;
@@ -410,8 +507,34 @@ function showLightboxVideo(index, { autoplay = true } = {}) {
   }
 }
 
+function showLightboxStill(index) {
+  if (!lightboxStill || !lightboxStills.length) return;
+  lightboxMode = "still";
+  lightboxVideo?.pause();
+  if (lightboxVideo) lightboxVideo.hidden = true;
+  lightboxIndexPos =
+    ((index % lightboxStills.length) + lightboxStills.length) %
+    lightboxStills.length;
+  const still = lightboxStills[lightboxIndexPos];
+  lightboxStill.hidden = false;
+  lightboxStill.src = still.src;
+  lightboxStill.alt = still.alt || "";
+  if (lightboxCaption) {
+    lightboxCaption.textContent = still.caption || "";
+    lightboxCaption.hidden = !still.caption;
+  }
+  updateLightboxNav();
+}
+
+function stepLightbox(delta) {
+  if (lightboxCount() < 2) return;
+  if (lightboxMode === "still") showLightboxStill(lightboxIndexPos + delta);
+  else showLightboxVideo(lightboxIndexPos + delta, { autoplay: true });
+}
+
 function openVideoLightbox(videos, index = 0) {
   lightboxPlaylist = Array.isArray(videos) ? videos.filter(Boolean) : [];
+  lightboxStills = [];
   if (!videoLightbox || !lightboxPlaylist.length) return;
 
   setDrivePreviewsPaused(true);
@@ -421,15 +544,26 @@ function openVideoLightbox(videos, index = 0) {
   showLightboxVideo(index, { autoplay: true });
 }
 
+function openStillLightbox(stills, index = 0) {
+  lightboxStills = Array.isArray(stills) ? stills.filter((still) => still?.src) : [];
+  lightboxPlaylist = [];
+  if (!videoLightbox || !lightboxStills.length) return;
+
+  setDrivePreviewsPaused(true);
+  if (!videoLightbox.open) {
+    videoLightbox.showModal();
+  }
+  showLightboxStill(index);
+}
+
 function closeVideoLightbox() {
   if (!videoLightbox?.open) return;
-  lightboxVideo?.pause();
-  if (lightboxVideo) {
-    lightboxVideo.removeAttribute("src");
-    lightboxVideo.load();
-  }
+  clearLightboxVideo();
+  clearLightboxStill();
   videoLightbox.close();
   lightboxPlaylist = [];
+  lightboxStills = [];
+  lightboxMode = "video";
   lightboxIndexPos = 0;
   setDrivePreviewsPaused(false);
 }
@@ -466,9 +600,29 @@ function fillDriveProjectPanel(item) {
   if (driveDetail) {
     driveDetail.hidden = paragraphs.length === 0;
     driveDetail.replaceChildren(
-      ...paragraphs.map((text) => {
+      ...paragraphs.map((paragraph) => {
         const p = document.createElement("p");
-        p.textContent = text;
+        const parts = Array.isArray(paragraph) ? paragraph : [paragraph];
+        for (const part of parts) {
+          if (part && typeof part === "object") {
+            const link = document.createElement("a");
+            link.textContent = part.text;
+            if (part.project) {
+              link.href = `#${part.project}`;
+              link.addEventListener("click", (event) => {
+                event.preventDefault();
+                openProjectDisk(part.project);
+              });
+            } else if (part.href) {
+              link.href = part.href;
+              link.target = "_blank";
+              link.rel = "noreferrer";
+            }
+            p.append(link);
+          } else if (part) {
+            p.append(document.createTextNode(String(part)));
+          }
+        }
         return p;
       }),
     );
@@ -485,7 +639,10 @@ function fillDriveProjectPanel(item) {
         label: item.document.label || "document ↗",
       });
     }
-    driveLinks.hidden = links.length === 0;
+    const stills = Array.isArray(item.stills)
+      ? item.stills.filter((still) => still?.src)
+      : [];
+    driveLinks.hidden = links.length === 0 && stills.length !== 1;
     driveLinks.replaceChildren(
       ...links.map((link) => {
         const a = document.createElement("a");
@@ -496,44 +653,96 @@ function fillDriveProjectPanel(item) {
         return a;
       }),
     );
+    if (stills.length === 1) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "drive__screenshot";
+      button.textContent = "screenshot";
+      button.addEventListener("click", () => openStillLightbox(stills));
+      driveLinks.append(button);
+    }
   }
 
   if (driveMedia) {
-    const videos = Array.isArray(item.videos) ? item.videos.filter(Boolean) : [];
-    driveMedia.hidden = videos.length === 0;
+    driveMedia.querySelectorAll("video").forEach((video) => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
     driveMedia.replaceChildren();
-    if (!videos.length) return;
 
+    const videos = Array.isArray(item.videos) ? item.videos.filter(Boolean) : [];
+    const stills = Array.isArray(item.stills)
+      ? item.stills.filter((still) => still?.src)
+      : [];
+    const galleryStills = stills.length > 1 ? stills : [];
+    if (!videos.length && !galleryStills.length) {
+      driveMedia.hidden = true;
+      return;
+    }
+
+    driveMedia.hidden = false;
     const grid = document.createElement("div");
     grid.className = "drive__video-grid";
-    videos.forEach((src, index) => {
+
+    if (videos.length) {
+      videos.forEach((src, index) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "drive__video-cell";
+        cell.setAttribute("aria-label", `Expand video ${index + 1}`);
+        const video = document.createElement("video");
+        video.className = "drive__video";
+        video.src = src;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("playsinline", "");
+        video.setAttribute("muted", "");
+        video.setAttribute("aria-hidden", "true");
+        cell.append(video);
+        cell.addEventListener("click", () => {
+          openVideoLightbox(videos, index);
+        });
+        grid.append(cell);
+      });
+    }
+
+    galleryStills.forEach((still, index) => {
       const cell = document.createElement("button");
       cell.type = "button";
       cell.className = "drive__video-cell";
-      cell.setAttribute("aria-label", `Expand video ${index + 1}`);
-      const video = document.createElement("video");
-      video.className = "drive__video";
-      video.src = src;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.setAttribute("playsinline", "");
-      video.setAttribute("muted", "");
-      video.setAttribute("aria-hidden", "true");
-      cell.append(video);
-      cell.addEventListener("click", () => {
-        openVideoLightbox(videos, index);
-      });
-      grid.append(cell);
+      cell.setAttribute("aria-label", still.alt || `Expand screenshot ${index + 1}`);
+      const img = document.createElement("img");
+      img.className = "drive__video";
+      img.src = still.src;
+      img.alt = "";
+      cell.append(img);
+      cell.addEventListener("click", () => openStillLightbox(galleryStills, index));
+
+      if (!still.caption) {
+        grid.append(cell);
+        return;
+      }
+
+      const shot = document.createElement("figure");
+      shot.className = "drive__shot";
+      const caption = document.createElement("figcaption");
+      caption.textContent = still.caption;
+      shot.append(cell, caption);
+      grid.append(shot);
     });
+
     driveMedia.append(grid);
 
-    window.requestAnimationFrame(() => {
-      driveMedia.querySelectorAll("video").forEach((video) => {
-        video.play().catch(() => {});
+    if (videos.length) {
+      window.requestAnimationFrame(() => {
+        driveMedia.querySelectorAll("video").forEach((video) => {
+          video.play().catch(() => {});
+        });
       });
-    });
+    }
   }
 }
 
@@ -742,12 +951,22 @@ async function openDrive(disk) {
   driveCode.hidden = kind === "release";
   driveTitle.textContent = item.title;
   driveDescription.hidden = false;
-  driveDescription.replaceChildren(item.description);
+  driveDescription.replaceChildren();
+  String(item.description)
+    .split("\n")
+    .forEach((line, index) => {
+      if (index > 0) driveDescription.append(document.createElement("br"));
+      driveDescription.append(document.createTextNode(line));
+    });
   if (driveHint) driveHint.hidden = kind !== "release";
-  driveLaunch.dataset.url = item.url;
+  driveLaunch.hidden = !item.url && !item.download;
+  driveLaunch.dataset.url = item.url || "";
+  driveLaunch.dataset.download = item.download || "";
   driveLaunch.dataset.project = kind === "project" ? itemKey : "";
   driveLaunch.dataset.release = kind === "release" ? itemKey : "";
-  driveLaunch.textContent = item.launchLabel || "launch";
+  driveLaunch.textContent = item.download
+    ? "download for macOS"
+    : item.launchLabel || "launch";
 
   if (kind === "project") {
     fillDriveProjectPanel(item);
@@ -783,7 +1002,11 @@ async function openDrive(disk) {
       `Play ${item.title} on Bandcamp`,
     );
   }
-  driveLaunch.focus({ preventScroll: true });
+  if (driveLaunch.hidden) {
+    document.querySelector(".js-drive-dismiss")?.focus({ preventScroll: true });
+  } else {
+    driveLaunch.focus({ preventScroll: true });
+  }
 }
 
 async function closeDrive() {
@@ -873,10 +1096,18 @@ async function closeDrive() {
   driveDescription.hidden = false;
   if (driveHint) driveHint.hidden = true;
   driveLaunch.textContent = "launch";
+  delete driveLaunch.dataset.download;
+  delete driveLaunch.dataset.url;
 }
 
 function confirmLaunch() {
   if (isLaunching || !activeItemKey || isAnimatingDisk) return;
+
+  const download = driveLaunch.dataset.download;
+  if (download) {
+    window.open(download, "_blank", "noopener,noreferrer");
+    return;
+  }
 
   const item =
     activeItemKind === "release"
@@ -1028,11 +1259,132 @@ function getPoint(event) {
   return { x: touch?.clientX ?? 0, y: touch?.clientY ?? 0 };
 }
 
+const DISKS_PER_PAGE = 3;
+const diskCarousel = document.querySelector(".disk-carousel");
+const diskGrid = document.querySelector(".disk-grid");
+const diskPrev = document.querySelector(".js-disk-prev");
+const diskNext = document.querySelector(".js-disk-next");
+const diskDots = document.querySelector(".js-disk-dots");
+let diskPage = 0;
+
+function diskProjects() {
+  return [...(diskGrid?.querySelectorAll(".project") ?? [])];
+}
+
+function unwrapDiskPages() {
+  if (!diskGrid) return;
+  diskGrid.querySelectorAll(".disk-page").forEach((page) => {
+    page.replaceWith(...page.childNodes);
+  });
+}
+
+function buildDiskPages() {
+  if (!diskGrid || isMobile() || diskGrid.querySelector(".disk-page")) return;
+  const projects = diskProjects();
+  for (let index = 0; index < projects.length; index += DISKS_PER_PAGE) {
+    const page = document.createElement("div");
+    page.className = "disk-page";
+    page.setAttribute("role", "presentation");
+    projects.slice(index, index + DISKS_PER_PAGE).forEach((project) => {
+      page.append(project);
+    });
+    diskGrid.append(page);
+  }
+}
+
+function syncDiskLayout() {
+  if (!diskGrid || !diskCarousel) return;
+  if (isMobile()) {
+    unwrapDiskPages();
+    diskCarousel.classList.remove("is-paged");
+    diskGrid.style.removeProperty("--page");
+    return;
+  }
+  buildDiskPages();
+  renderDiskCarousel();
+}
+
+function diskPageCount() {
+  return Math.max(1, Math.ceil(diskProjects().length / DISKS_PER_PAGE));
+}
+
+function renderDiskCarousel() {
+  if (!diskGrid || !diskCarousel) return;
+  const pages = diskPageCount();
+  diskPage = Math.min(diskPage, pages - 1);
+  diskGrid.style.setProperty("--page", String(diskPage));
+  diskCarousel.classList.toggle("is-paged", pages > 1);
+  if (diskPrev) diskPrev.disabled = diskPage <= 0;
+  if (diskNext) diskNext.disabled = diskPage >= pages - 1;
+  if (!diskDots) return;
+
+  diskDots.replaceChildren(
+    ...Array.from({ length: pages }, (_, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "disk-carousel__dot";
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-label", `Projects, page ${index + 1}`);
+      if (index === diskPage) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", () => {
+        diskPage = index;
+        renderDiskCarousel();
+      });
+      return button;
+    }),
+  );
+}
+
+function setDiskPage(next) {
+  const pages = diskPageCount();
+  diskPage = Math.max(0, Math.min(pages - 1, next));
+  renderDiskCarousel();
+}
+
+async function openProjectDisk(projectId) {
+  const disk = document.querySelector(
+    `.js-select[data-project="${CSS.escape(projectId)}"]`,
+  );
+  if (!disk || isLaunching) return;
+  if (activeDisk) await closeDrive();
+  if (isAnimatingDisk || activeDisk) return;
+
+  const index = diskProjects().findIndex((card) => card.contains(disk));
+  if (!isMobile() && index >= 0 && diskGrid) {
+    diskGrid.style.transition = "none";
+    setDiskPage(Math.floor(index / DISKS_PER_PAGE));
+    void diskGrid.offsetWidth;
+    diskGrid.style.transition = "";
+  }
+
+  openDrive(disk);
+}
+
+diskPrev?.addEventListener("click", () => setDiskPage(diskPage - 1));
+diskNext?.addEventListener("click", () => setDiskPage(diskPage + 1));
+syncDiskLayout();
+MOBILE_MQ.addEventListener("change", syncDiskLayout);
+
 document.addEventListener("keydown", (event) => {
   if (!hasEntered) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     event.preventDefault();
     enterStudio({ playBoot: true });
+    return;
+  }
+
+  if (
+    (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+    !isMobile() &&
+    currentView === "archive" &&
+    !isLaunching &&
+    !isAnimatingDisk &&
+    !activeDisk &&
+    !drive.classList.contains("is-open") &&
+    !document.querySelector(".modal[open]")
+  ) {
+    event.preventDefault();
+    setDiskPage(diskPage + (event.key === "ArrowRight" ? 1 : -1));
     return;
   }
 
@@ -1164,39 +1516,36 @@ videoLightbox?.addEventListener("click", (event) => {
 });
 
 videoLightbox?.addEventListener("close", () => {
-  lightboxVideo?.pause();
-  if (lightboxVideo) {
-    lightboxVideo.removeAttribute("src");
-    lightboxVideo.load();
-  }
+  clearLightboxVideo();
+  clearLightboxStill();
   lightboxPlaylist = [];
+  lightboxStills = [];
+  lightboxMode = "video";
   lightboxIndexPos = 0;
   setDrivePreviewsPaused(false);
 });
 
 lightboxPrev?.addEventListener("click", () => {
-  if (lightboxPlaylist.length < 2) return;
-  showLightboxVideo(lightboxIndexPos - 1, { autoplay: true });
+  stepLightbox(-1);
 });
 
 lightboxNext?.addEventListener("click", () => {
-  if (lightboxPlaylist.length < 2) return;
-  showLightboxVideo(lightboxIndexPos + 1, { autoplay: true });
+  stepLightbox(1);
 });
 
 lightboxVideo?.addEventListener("ended", () => {
-  if (lightboxPlaylist.length < 2) return;
+  if (lightboxMode !== "video" || lightboxPlaylist.length < 2) return;
   showLightboxVideo(lightboxIndexPos + 1, { autoplay: true });
 });
 
 videoLightbox?.addEventListener("keydown", (event) => {
-  if (!videoLightbox.open || lightboxPlaylist.length < 2) return;
+  if (!videoLightbox.open || lightboxCount() < 2) return;
   if (event.key === "ArrowLeft") {
     event.preventDefault();
-    showLightboxVideo(lightboxIndexPos - 1, { autoplay: true });
+    stepLightbox(-1);
   } else if (event.key === "ArrowRight") {
     event.preventDefault();
-    showLightboxVideo(lightboxIndexPos + 1, { autoplay: true });
+    stepLightbox(1);
   }
 });
 
