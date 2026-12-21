@@ -522,11 +522,6 @@ a:focus-visible {
   white-space: pre;
 }
 
-html[lang="es"] .engineering__ascii--en,
-html:not([lang="es"]) .engineering__ascii--es {
-  display: none;
-}
-
 @container (max-width: 720px) {
   .engineering__ascii {
     display: none;

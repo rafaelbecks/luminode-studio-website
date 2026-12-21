@@ -51,7 +51,6 @@ const es = {
   "music.tagline": "improvisaciones y secuencias",
 
   "eng.index": "LNS / INGENIERÍA / EN-001—006",
-  "eng.title": "Trabajo de ingeniería seleccionado",
   "eng.intro1":
     "Soy ingeniero de software con más de una década de experiencia construyendo software en educación, sistemas industriales, tecnología de audio, salud y aplicaciones interactivas.",
   "eng.intro2":
