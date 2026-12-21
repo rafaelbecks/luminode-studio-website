@@ -1,6 +1,6 @@
 <svg width="592" height="616" viewBox="0 0 592 616" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g clip-path="url(#clip0_1026_337)">
-<g filter="url(#filter0_i_1026_337)">
+<g filter="url(#filter0_i_1026_337)" mask="url(#disk_holes)">
 <path d="M0 15.0226C0 5.62649 7.62259 -1.98769 17.0187 -1.97733L452 -1.49771V12.0007H468.5L474.373 5.0007L479.5 -1.24851L551.784 -1.02194C556.395 -1.00748 560.803 0.879933 563.996 4.20738L587.266 28.4561C590.304 31.6217 592 35.8393 592 40.2267V599.004C592 608.393 584.389 616.004 575 616.004H17C7.61115 616.004 0 608.393 0 599.004V15.0226Z" fill="url(#paint0_linear_1026_337)"/>
 <path d="M0 15.0226C0 5.62649 7.62259 -1.98769 17.0187 -1.97733L452 -1.49771V12.0007H468.5L474.373 5.0007L479.5 -1.24851L551.784 -1.02194C556.395 -1.00748 560.803 0.879933 563.996 4.20738L587.266 28.4561C590.304 31.6217 592 35.8393 592 40.2267V599.004C592 608.393 584.389 616.004 575 616.004H17C7.61115 616.004 0 608.393 0 599.004V15.0226Z" fill="url(#pattern0_1026_337)" fill-opacity="0.4" style="mix-blend-mode:overlay"/>
 </g>
@@ -27,10 +27,10 @@
 <path d="M29.9998 45L17 76.5H23.0814V90H36.9187V76.5H43L29.9998 45Z" fill="url(#paint2_linear_1026_337)"/>
 </g>
 <g filter="url(#filter3_i_1026_337)">
-<rect x="15" y="548" width="29" height="25" rx="3" fill="#373636"/>
+<rect x="15" y="548" width="29" height="25" rx="3" fill="#373636" fill-opacity="0.3"/>
 </g>
 <g filter="url(#filter4_i_1026_337)">
-<rect x="544" y="548" width="29" height="25" rx="3" fill="#E0E0E0"/>
+<rect x="544" y="548" width="29" height="25" rx="3" fill="#E0E0E0" fill-opacity="0.18"/>
 </g>
 <g filter="url(#filter5_ii_1026_337)">
 <path d="M60 -2C60 -6.97057 64.0294 -11 69 -11H453V190C453 199.389 445.389 207 436 207H77C67.6112 207 60 199.389 60 190V-2Z" fill="url(#paint3_linear_1026_337)"/>
@@ -64,6 +64,11 @@
 <rect x="70" y="265" width="448" height="321" rx="9" fill="black"/>
 </g>
 <defs>
+<mask id="disk_holes" maskUnits="userSpaceOnUse" x="-20" y="-20" width="632" height="656">
+<rect x="-20" y="-20" width="632" height="656" fill="white"/>
+<rect x="15" y="548" width="29" height="25" rx="3" fill="black"/>
+<rect x="544" y="548" width="29" height="25" rx="3" fill="black"/>
+</mask>
 <filter id="filter0_i_1026_337" x="0" y="-1.97656" width="599" height="617.98" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>

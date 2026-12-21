@@ -241,8 +241,9 @@ a:focus-visible {
 .music,
 .engineering {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto auto;
   padding: clamp(20px, 3.2vw, 46px);
+  padding-bottom: clamp(12px, 1.4vw, 20px);
   background: transparent;
   opacity: 0;
   visibility: hidden;
@@ -282,7 +283,8 @@ a:focus-visible {
 .archive__actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  padding-bottom: 4px;
 }
 
 .archive__index {
@@ -325,31 +327,111 @@ a:focus-visible {
 
 .icon-button {
   position: relative;
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
+  display: block;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 4.58px;
   padding: 0;
   background: transparent;
-  color: var(--dim);
+  color: #fff;
   cursor: pointer;
   text-decoration: none;
   font-family: var(--font-display);
   font-size: 16px;
-  transition: color 180ms ease;
-}
-
-.icon-button ion-icon {
-  display: block;
-  width: 20px;
-  height: 20px;
+  transition: filter 160ms ease;
 }
 
 .icon-button:hover,
 .icon-button:focus-visible {
-  color: var(--paper);
+  filter: brightness(1.35);
+}
+
+.icon-button:active .keycap,
+.icon-button:active ion-icon {
+  translate: 0 1.5px;
+}
+
+.keycap,
+.keycap > span {
+  position: absolute;
+  pointer-events: none;
+}
+
+.keycap {
+  inset: 0;
+  border-radius: 4.58px;
+}
+
+.keycap__shadow {
+  inset: 0;
+  background: url("/keycap/full-shadow.svg") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+
+.keycap__inner {
+  inset: 0;
+  border-radius: 4.58px;
+  background: rgb(255 255 255 / 0.012);
+  box-shadow: inset -0.808px 0 8.078px rgb(0 0 0 / 0.6);
+  mix-blend-mode: overlay;
+}
+
+.keycap__highlights {
+  inset: 0 0.03% 0 0.01%;
+  background: url("/keycap/highlights.svg") center / 100% 100% no-repeat;
+}
+
+.keycap__edge-right,
+.keycap__edge-left {
+  box-shadow: 0 0 1.616px 0.808px #000;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 13.727px 54.906px;
+  mask-size: 13.727px 54.906px;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+  mask-mode: alpha;
+}
+
+.keycap__edge-right {
+  top: 1.62px;
+  left: 53.69px;
+  width: 5.45px;
+  height: 50.83px;
+  border-radius: 4.58px 10.098px 10.098px 4.58px;
+  -webkit-mask-image: url("/keycap/right-shadow.svg");
+  mask-image: url("/keycap/right-shadow.svg");
+  -webkit-mask-position: -8.881px -1.617px;
+  mask-position: -8.881px -1.617px;
+  transform: rotate(180deg);
+}
+
+.keycap__edge-left {
+  top: 4.04px;
+  left: -4.24px;
+  width: 5.05px;
+  height: 50.83px;
+  border-radius: 4.58px;
+  -webkit-mask-image: url("/keycap/left-shadow.svg");
+  mask-image: url("/keycap/left-shadow.svg");
+  -webkit-mask-position: 16.955px -4.037px;
+  mask-position: 16.955px -4.037px;
+}
+
+/* Centered on the keycap's raised top face, not the whole key. */
+.icon-button ion-icon {
+  position: absolute;
+  top: 14.3px;
+  left: 18px;
+  display: block;
+  width: 19px;
+  height: 19px;
+  color: #fff;
+  mix-blend-mode: exclusion;
 }
 
 .icon-button::after {
@@ -428,15 +510,21 @@ a:focus-visible {
   color: #8ef56a;
   font-family: var(--font-mono);
   /* Banner size. Raise the first number to enlarge the letters.
-     122 is the character count that fits the line to the header width. */
-  font-size: min(11px, calc(100cqi / 122));
+     --cols is the banner's character count, set inline on each <pre>,
+     so the line always fits the header width. */
+  font-size: min(11px, calc(100cqi / var(--cols, 122)));
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.05;
+  line-height: 1;
   text-align: left;
   text-shadow: 0 0 14px rgba(109, 255, 92, 0.28);
   text-transform: none;
   white-space: pre;
+}
+
+html[lang="es"] .engineering__ascii--en,
+html:not([lang="es"]) .engineering__ascii--es {
+  display: none;
 }
 
 @container (max-width: 720px) {
@@ -676,15 +764,19 @@ a:focus-visible {
 }
 
 .disk-carousel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: min(100%, 1280px);
+  width: min(100%, 1376px);
   max-width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
   margin: 0 auto;
-  overflow: hidden;
+}
+
+.disk-carousel.is-paged {
+  padding-inline: 48px;
 }
 
 .disk-carousel__viewport {
@@ -695,63 +787,53 @@ a:focus-visible {
   min-height: 0;
 }
 
-.disk-carousel__bar {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 6px 0 2px;
-}
-
-.disk-carousel.is-paged .disk-carousel__bar {
-  display: flex;
-}
-
 .disk-carousel__nav {
-  display: grid;
-  width: 32px;
-  height: 32px;
+  position: absolute;
+  top: 50%;
+  z-index: 6;
+  display: none;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--dim);
+  color: var(--paper);
   cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    color 160ms ease,
+    opacity 160ms ease;
 }
 
-.disk-carousel__nav ion-icon {
-  width: 18px;
-  height: 18px;
+.disk-carousel.is-paged .disk-carousel__nav {
+  display: grid;
+}
+
+.disk-carousel__nav--prev {
+  left: 0;
+}
+
+.disk-carousel__nav--next {
+  right: 0;
+}
+
+.disk-carousel__nav img {
+  display: block;
+}
+
+.disk-carousel__nav--prev img {
+  transform: rotate(180deg);
 }
 
 .disk-carousel__nav:hover:not(:disabled),
 .disk-carousel__nav:focus-visible:not(:disabled) {
-  color: var(--paper);
+  opacity: 0.7;
 }
 
 .disk-carousel__nav:disabled {
-  opacity: 0.28;
+  opacity: 0.2;
   cursor: default;
-}
-
-.disk-carousel__dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.disk-carousel__dot {
-  width: 6px;
-  height: 6px;
-  border: 0;
-  border-radius: 50%;
-  padding: 0;
-  background: rgba(236, 233, 223, 0.28);
-  cursor: pointer;
-}
-
-.disk-carousel__dot[aria-current="true"] {
-  background: var(--paper);
 }
 
 .disk-grid {
@@ -761,8 +843,22 @@ a:focus-visible {
   height: 100%;
   min-width: 0;
   margin: 0;
-  transform: translateX(calc(var(--page, 0) * -100%));
+  transform: translateX(calc(var(--page, 0) * -100% + var(--drag-offset, 0px)));
   transition: transform 480ms var(--ease-out);
+}
+
+.disk-carousel.is-paged .disk-carousel__viewport {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.disk-carousel.is-swiping .disk-carousel__viewport {
+  cursor: grabbing;
+}
+
+.disk-carousel.is-swiping .disk-grid {
+  transition: none;
 }
 
 .disk-page {
@@ -918,6 +1014,9 @@ a:focus-visible {
   mix-blend-mode: color;
   opacity: 0.94;
   pointer-events: none;
+  /* Follow the art's alpha so the tint doesn't fill the see-through holes. */
+  -webkit-mask: url("/diskette.svg") center / 100% 100% no-repeat;
+  mask: url("/diskette.svg") center / 100% 100% no-repeat;
 }
 
 .disk__metal {
@@ -1312,7 +1411,6 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   width: min(78%, 240px);
-  border-top: 1px solid var(--line);
   padding-top: 10px;
 }
 
@@ -1444,7 +1542,7 @@ a:focus-visible {
   aspect-ratio: 900 / 863;
   margin: 0;
   cursor: pointer;
-  transform: translateX(-50%) rotate(-2deg);
+  transform: translateX(-50%);
   filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
   pointer-events: auto;
   transition:
@@ -1456,14 +1554,19 @@ a:focus-visible {
 
 .minidisc.is-focused:hover,
 .minidisc.is-focused:focus-visible {
-  transform: translateX(-50%) rotate(-2deg);
+  transform: translateX(-50%);
   filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
 }
 
+body.is-disc-flipped {
+  --flipped-disc-top: max(20px, 5vh);
+  --flipped-disc-width: min(92vw, 400px);
+}
+
 .minidisc.is-focused.is-flipped {
-  width: min(92vw, 400px);
+  width: var(--flipped-disc-width);
   aspect-ratio: 400 / 307;
-  top: max(20px, 5vh);
+  top: var(--flipped-disc-top);
   cursor: default;
   transform: translateX(-50%) rotate(0deg);
   filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.6));
@@ -1474,8 +1577,31 @@ a:focus-visible {
   transform: translateX(-50%) rotate(0deg);
 }
 
+body.is-armed:has(.minidisc.is-focused) .drive {
+  align-items: start;
+  justify-items: center;
+}
+
+body.is-armed:has(.minidisc.is-focused:not(.is-flipped)) .drive__stage {
+  bottom: auto;
+  margin-inline: auto;
+  margin-top: calc(max(32px, 8vh) + min(64vw, 280px) * 863 / 900 + 36px);
+  text-align: center;
+}
+
+.is-disc-flipped .drive {
+  align-items: start;
+  justify-items: center;
+}
+
 .is-disc-flipped .drive__stage {
-  bottom: 48px;
+  bottom: auto;
+  margin-inline: auto;
+  margin-top: calc(
+    var(--flipped-disc-top, max(20px, 5vh)) +
+      var(--flipped-disc-width, min(92vw, 400px)) * 307 / 400 + 72px
+  );
+  text-align: center;
 }
 
 .is-armed .release.is-armed {
@@ -1488,7 +1614,6 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   width: min(100%, 265px);
-  border-top: 1px solid var(--line);
   padding-top: 10px;
 }
 
@@ -1507,12 +1632,27 @@ a:focus-visible {
   letter-spacing: 0.08em;
 }
 
+.archive__tagline {
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 clamp(16px, 5vh, 56px);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.6vw, 30px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .archive__footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  border-top: 1px solid var(--line);
   padding-top: 18px;
   color: #c5c2c2;
   font-size: 12px;
@@ -1528,6 +1668,32 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+
+.lang-switch__option {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  text-transform: inherit;
+  transition: color 160ms ease;
+}
+
+.lang-switch__option:hover,
+.lang-switch__option[aria-pressed="true"] {
+  color: var(--paper);
 }
 
 .ambient-toggle {
@@ -1996,6 +2162,7 @@ a:focus-visible {
 .drive__launch {
   order: 4;
   margin-top: 8px;
+  margin-bottom: 8px;
   padding: 9px 25px;
   background: var(--paper);
   color: #000;
@@ -2427,8 +2594,11 @@ body:has(#about-modal[open])::before {
     height: auto;
   }
 
-  .disk-carousel__bar,
-  .disk-carousel.is-paged .disk-carousel__bar {
+  .disk-carousel.is-paged {
+    padding-inline: 0;
+  }
+
+  .disk-carousel.is-paged .disk-carousel__nav {
     display: none;
   }
 
@@ -2501,6 +2671,14 @@ body:has(#about-modal[open])::before {
     align-self: flex-end;
   }
 
+  .lang-switch {
+    align-self: flex-start;
+  }
+
+  .icon-button {
+    zoom: 0.75;
+  }
+
   .modal__body--about {
     grid-template-columns: 1fr;
   }
@@ -2517,8 +2695,8 @@ body:has(#about-modal[open])::before {
     order: 2;
   }
 
-  .minidisc.is-focused.is-flipped {
-    width: min(94vw, 400px);
+  body.is-disc-flipped {
+    --flipped-disc-width: min(94vw, 400px);
   }
 
   .drive.is-project {

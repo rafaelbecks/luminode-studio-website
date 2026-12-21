@@ -1,13 +1,25 @@
+import { getLang, initI18n, localized, setLang, t } from "./i18n.js";
+
 const projects = {
   musgo: {
-    index: "LS-001 / GENERATIVE SYSTEM",
+    index: {
+      en: "LS-001 / GENERATIVE SYSTEM",
+      es: "LS-001 / SISTEMA GENERATIVO",
+    },
     code: "LS-001",
     title: "MUSGO",
-    description:
-      "A playground for experimenting with generative, deformable, and modulable organic systems in 3D.",
-    detail: [
-      "MUSGO (Morfogénesis de Unidades y Sistemas Generativos Orgánicos) explores the procedural generation of organisms using methods such as Gielis superformulas and Lindenmayer systems (L-systems), combined with dynamic deformations, transformations, and modulations.",
-    ],
+    description: {
+      en: "A playground for experimenting with generative, deformable, and modulable organic systems in 3D.",
+      es: "Un espacio para experimentar con sistemas orgánicos generativos, deformables y modulables en 3D.",
+    },
+    detail: {
+      en: [
+        "MUSGO (Morfogénesis de Unidades y Sistemas Generativos Orgánicos) explores the procedural generation of organisms using methods such as Gielis superformulas and Lindenmayer systems (L-systems), combined with dynamic deformations, transformations, and modulations.",
+      ],
+      es: [
+        "MUSGO (Morfogénesis de Unidades y Sistemas Generativos Orgánicos) explora la generación procedural de organismos mediante métodos como las superfórmulas de Gielis y los sistemas de Lindenmayer (L-systems), combinados con deformaciones, transformaciones y modulaciones dinámicas.",
+      ],
+    },
     url: "https://musgo.luminode.studio/",
     repo: "https://github.com/rafaelbecks/musgo",
     videos: [
@@ -20,13 +32,20 @@ const projects = {
     ],
   },
   glow: {
-    index: "LS-002 / VISUAL SYNTHESIZER",
+    index: {
+      en: "LS-002 / VISUAL SYNTHESIZER",
+      es: "LS-002 / SINTETIZADOR VISUAL",
+    },
     code: "LS-002",
     title: "G.L.O.W.",
-    description:
-      "GLOW (Geometric Light Oscillation Workstation) is an open-source visual synthesizer for composing geometries of light in real time.",
-    detail:
-      "Inspired by pioneers of computational art, it aims to make visual composition accessible through geometric light modules (Luminodes), modulators, and interconnected tools.",
+    description: {
+      en: "GLOW (Geometric Light Oscillation Workstation) is an open-source visual synthesizer for composing geometries of light in real time.",
+      es: "GLOW (Geometric Light Oscillation Workstation) es un sintetizador visual de código abierto para componer geometrías de luz en tiempo real.",
+    },
+    detail: {
+      en: "Inspired by pioneers of computational art, it aims to make visual composition accessible through geometric light modules (Luminodes), modulators, and interconnected tools.",
+      es: "Inspirado en pioneros del arte computacional, busca hacer accesible la composición visual a través de módulos geométricos de luz (Luminodes), moduladores y herramientas interconectadas.",
+    },
     url: "https://glow.luminode.studio/",
     repo: "https://github.com/rafaelbecks/glow",
     videos: [
@@ -39,18 +58,24 @@ const projects = {
     ],
   },
   intemperie: {
-    index: "LS-003 / INTERACTIVE INSTALLATION",
+    index: {
+      en: "LS-003 / INTERACTIVE INSTALLATION",
+      es: "LS-003 / INSTALACIÓN INTERACTIVA",
+    },
     code: "LS-003",
     title: "Topografías de la intemperie",
-    description:
-      "Topografías de la intemperie is an interactive installation that builds imaginary territories from distorted spatial memories.",
-    detail:
-      "Navigable virtual landscapes where geography, sound, language, and interaction converge to produce an unstable perceptual experience.",
+    description: {
+      en: "Topografías de la intemperie is an interactive installation that builds imaginary territories from distorted spatial memories.",
+      es: "Topografías de la intemperie es una instalación interactiva que construye territorios imaginarios a partir de memorias espaciales distorsionadas.",
+    },
+    detail: {
+      en: "Navigable virtual landscapes where geography, sound, language, and interaction converge to produce an unstable perceptual experience.",
+      es: "Paisajes virtuales navegables donde geografía, sonido, lenguaje e interacción convergen para producir una experiencia perceptiva inestable.",
+    },
     url: "https://intemperie.luminode.studio/",
     repo: "https://github.com/rafaelbecks/topografias-intemperie",
     document: {
       href: "/projects/intemperie/topografias-intemperie.pdf",
-      label: "document ↗",
     },
     videos: [
       "/projects/intemperie/videos/exploracion-01.mp4",
@@ -59,68 +84,113 @@ const projects = {
     ],
   },
   espora: {
-    index: "LS-004 / PHOTOGRAMMETRY",
+    index: {
+      en: "LS-004 / PHOTOGRAMMETRY",
+      es: "LS-004 / FOTOGRAMETRÍA",
+    },
     code: "LS-004",
     title: "ESPORA",
-    description:
-      "A photogrammetry app for macOS. Reconstruct objects based on images and videos.",
-    detail: [
-      [
-        "It uses RealityKit. You can take a folder of photos or a video, extract frames, and create 3D models that can then be opened in ",
-        { text: "MUSGO", project: "musgo" },
-        ".",
+    description: {
+      en: "A photogrammetry app for macOS. Reconstruct objects based on images and videos.",
+      es: "Una app de fotogrametría para macOS. Reconstruye objetos a partir de imágenes y videos.",
+    },
+    detail: {
+      en: [
+        [
+          "It uses RealityKit. You can take a folder of photos or a video, extract frames, and create 3D models that can then be opened in ",
+          { text: "MUSGO", project: "musgo" },
+          ".",
+        ],
       ],
-    ],
+      es: [
+        [
+          "Usa RealityKit. Puedes tomar una carpeta de fotos o un video, extraer fotogramas y crear modelos 3D que luego se pueden abrir en ",
+          { text: "MUSGO", project: "musgo" },
+          ".",
+        ],
+      ],
+    },
     repo: "https://github.com/rafaelbecks/espora",
     download: "https://github.com/rafaelbecks/espora/releases",
     stills: [
       {
         src: "/projects/espora/screen.jpg",
-        alt: "ESPORA turning a folder of photos into a USDZ and previewing the vessel",
+        alt: {
+          en: "ESPORA turning a folder of photos into a USDZ and previewing the vessel",
+          es: "ESPORA convirtiendo una carpeta de fotos en un USDZ y previsualizando la vasija",
+        },
       },
       {
         src: "/projects/espora/plow.jpg",
-        alt: "ESPORA reconstructing a plow from a folder of photos",
+        alt: {
+          en: "ESPORA reconstructing a plow from a folder of photos",
+          es: "ESPORA reconstruyendo un arado a partir de una carpeta de fotos",
+        },
       },
       {
         src: "/projects/espora/jaw-metal.jpg",
-        alt: "A jaw reconstructed from photos and opened in MUSGO",
-        caption: "objects rendered in MUSGO",
+        alt: {
+          en: "A jaw reconstructed from photos and opened in MUSGO",
+          es: "Una mandíbula reconstruida a partir de fotos y abierta en MUSGO",
+        },
+        caption: { en: "objects rendered in MUSGO", es: "objetos renderizados en MUSGO" },
       },
       {
         src: "/projects/espora/jaw-blue.jpg",
-        alt: "The same jaw rendered in MUSGO",
-        caption: "objects rendered in MUSGO",
+        alt: {
+          en: "The same jaw rendered in MUSGO",
+          es: "La misma mandíbula renderizada en MUSGO",
+        },
+        caption: { en: "objects rendered in MUSGO", es: "objetos renderizados en MUSGO" },
       },
       {
         src: "/projects/espora/growth.jpg",
-        alt: "An organic form rendered in MUSGO",
-        caption: "objects rendered in MUSGO",
+        alt: {
+          en: "An organic form rendered in MUSGO",
+          es: "Una forma orgánica renderizada en MUSGO",
+        },
+        caption: { en: "objects rendered in MUSGO", es: "objetos renderizados en MUSGO" },
       },
     ],
   },
   lente: {
-    index: "LS-005 / VIDEO MIXER",
+    index: {
+      en: "LS-005 / VIDEO MIXER",
+      es: "LS-005 / MEZCLADOR DE VIDEO",
+    },
     code: "LS-005",
     title: "LENTES",
-    description:
-      "A real-time video mixer.\nMix up to 3 channels and compose with effects, all on the GPU.",
-    detail:
-      "Each channel can be a camera, a video, a still image, a colour, a test pattern, or a shader. Show one, crossfade between them, or blend them, then stack effects in any order. LFOs can keep the picture moving.",
+    description: {
+      en: "A real-time video mixer.\nMix up to 3 channels and compose with effects, all on the GPU.",
+      es: "Un video mixer en tiempo real.\nMezcla hasta 3 canales y haz composiciones con efectos, todo en la GPU.",
+    },
+    detail: {
+      en: "Each channel can be a camera, a video, a still image, a colour, a test pattern, or a shader. Show one, crossfade between them, or blend them, then stack effects in any order. LFOs can keep the picture moving.",
+      es: "Cada canal puede ser una cámara, un video, una imagen fija, un color, un patrón de prueba o un shader. Muestra uno, haz un fundido entre ellos o mézclalos, y luego apila efectos en cualquier orden. Los LFO mantienen la imagen en movimiento.",
+    },
     url: "https://lentes.luminode.studio/",
     repo: "https://github.com/rafaelbecks/lentes",
     stills: [
       {
         src: "/projects/lentes/chroma.jpg",
-        alt: "LENTES blending a shader and a photo through chromatic aberration",
+        alt: {
+          en: "LENTES blending a shader and a photo through chromatic aberration",
+          es: "LENTES mezclando un shader y una foto con aberración cromática",
+        },
       },
       {
         src: "/projects/lentes/trail.jpg",
-        alt: "LENTES displacing a camera image into a moving trail",
+        alt: {
+          en: "LENTES displacing a camera image into a moving trail",
+          es: "LENTES desplazando la imagen de una cámara en una estela en movimiento",
+        },
       },
       {
         src: "/projects/lentes/blur.jpg",
-        alt: "LENTES running a blue image through chroma, mask, and glass",
+        alt: {
+          en: "LENTES running a blue image through chroma, mask, and glass",
+          es: "LENTES pasando una imagen azul por croma, máscara y vidrio",
+        },
       },
     ],
   },
@@ -130,8 +200,10 @@ const releases = {
   "in-permanent-sequences": {
     index: "MD-001 / MINIDISC",
     title: "[in]permanent sequences",
-    description:
-      "a compilation of improvisations, loops, and sequences driven by random sources.",
+    description: {
+      en: "a compilation of improvisations, loops, and sequences driven by random sources.",
+      es: "una recopilación de improvisaciones, loops y secuencias que nacen de la aleatoriedad.",
+    },
     url: "https://dormidos.bandcamp.com/album/in-permanent-sequences",
     albumId: "2698472870",
     launchLabel: "bandcamp",
@@ -139,7 +211,10 @@ const releases = {
   "na-ves-oscillations": {
     index: "MD-002 / MINIDISC",
     title: "naïves oscillations",
-    description: "a naive perspective of sound-shaping with synthesizers.",
+    description: {
+      en: "a naive perspective of sound-shaping with synthesizers.",
+      es: "una perspectiva ingenua del modelado del sonido con sintetizadores.",
+    },
     url: "https://dormidos.bandcamp.com/album/na-ves-oscillations",
     albumId: "3400351678",
     launchLabel: "bandcamp",
@@ -147,8 +222,10 @@ const releases = {
   "computer-perspective": {
     index: "MD-003 / MINIDISC",
     title: "computer perspective",
-    description:
-      "“computer perspective” is a compilation of compositions inspired by both technology and nature.",
+    description: {
+      en: "“a compilation of compositions inspired by both technology and nature.",
+      es: "“una recopilación de composiciones inspiradas entre la relación entre tecnología y naturaleza.",
+    },
     url: "https://dormidos.bandcamp.com/album/computer-perspective",
     albumId: "920787767",
     launchLabel: "bandcamp",
@@ -156,8 +233,10 @@ const releases = {
   "sonidos-incandescentes": {
     index: "MD-004 / MINIDISC",
     title: "sonidos incandescentes",
-    description:
-      "sonidos incandescentes is a selection of compositions inspired by poems by Rafael Cadenas.",
+    description: {
+      en: " a selection of compositions inspired by poems by Rafael Cadenas.",
+      es: "una selección de composiciones inspiradas en poemas de Rafael Cadenas.",
+    },
     url: "https://dormidos.bandcamp.com/album/sonidos-incandescentes",
     albumId: "3182473626",
     launchLabel: "bandcamp",
@@ -215,6 +294,55 @@ document.querySelectorAll(".js-year").forEach((node) => {
   node.textContent = String(new Date().getFullYear());
 });
 
+function buildKeycap() {
+  const keycap = document.createElement("span");
+  keycap.className = "keycap";
+  keycap.setAttribute("aria-hidden", "true");
+  for (const layer of ["shadow", "inner", "highlights", "edge-right", "edge-left"]) {
+    const node = document.createElement("span");
+    node.className = `keycap__${layer}`;
+    keycap.append(node);
+  }
+  return keycap;
+}
+
+document.querySelectorAll(".icon-button").forEach((button) => {
+  button.prepend(buildKeycap());
+});
+
+function labelDisks() {
+  document.querySelectorAll(".js-select").forEach((disk) => {
+    const item = projects[disk.dataset.project];
+    if (item) disk.setAttribute("aria-label", t("select", { title: item.title }));
+  });
+  document.querySelectorAll(".js-md-select").forEach((disk) => {
+    const item = releases[disk.dataset.release];
+    if (!item || disk.classList.contains("is-focused")) return;
+    disk.setAttribute("aria-label", t("select", { title: item.title }));
+  });
+}
+
+function syncLangSwitches() {
+  document.querySelectorAll(".lang-switch__option").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === getLang()));
+  });
+}
+
+document.addEventListener("langchange", () => {
+  labelDisks();
+  syncInterludeButtons();
+  syncLangSwitches();
+});
+
+document.querySelectorAll(".lang-switch__option").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setLang(button.dataset.lang);
+  });
+});
+
+initI18n();
+
 /**
  * The website plays a GLOW scene behind the diskettes. The host does not:
  * that scene is a second WebGL app, and the shelf should stay a still page.
@@ -258,18 +386,21 @@ function toggleInterlude() {
     interludeAudio.loop = false;
   }
 
-  const playing = interludeAudio.paused;
-  if (playing) {
+  if (interludeAudio.paused) {
     interludeAudio.play().catch(() => {});
   } else {
     interludeAudio.pause();
   }
+  syncInterludeButtons();
+}
 
+function syncInterludeButtons() {
+  const playing = Boolean(interludeAudio && !interludeAudio.paused);
   document.querySelectorAll(".js-interlude").forEach((button) => {
     button.setAttribute("aria-pressed", playing ? "true" : "false");
     button.setAttribute(
       "aria-label",
-      playing ? "Pause interlude" : "Play interlude",
+      t(playing ? "interlude.pause" : "interlude.play"),
     );
   });
 }
@@ -518,9 +649,9 @@ function showLightboxStill(index) {
   const still = lightboxStills[lightboxIndexPos];
   lightboxStill.hidden = false;
   lightboxStill.src = still.src;
-  lightboxStill.alt = still.alt || "";
+  lightboxStill.alt = localized(still.alt) || "";
   if (lightboxCaption) {
-    lightboxCaption.textContent = still.caption || "";
+    lightboxCaption.textContent = localized(still.caption) || "";
     lightboxCaption.hidden = !still.caption;
   }
   updateLightboxNav();
@@ -596,7 +727,7 @@ function fillDriveProjectPanel(item) {
   drive?.classList.add("is-project");
   if (driveSpacerEl) driveSpacerEl.hidden = false;
 
-  const paragraphs = detailParagraphs(item.detail);
+  const paragraphs = detailParagraphs(localized(item.detail));
   if (driveDetail) {
     driveDetail.hidden = paragraphs.length === 0;
     driveDetail.replaceChildren(
@@ -631,12 +762,12 @@ function fillDriveProjectPanel(item) {
   if (driveLinks) {
     const links = [];
     if (item.repo) {
-      links.push({ href: item.repo, label: "repository ↗" });
+      links.push({ href: item.repo, label: t("drive.repository") });
     }
     if (item.document?.href) {
       links.push({
         href: item.document.href,
-        label: item.document.label || "document ↗",
+        label: localized(item.document.label) || t("drive.document"),
       });
     }
     const stills = Array.isArray(item.stills)
@@ -657,7 +788,7 @@ function fillDriveProjectPanel(item) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "drive__screenshot";
-      button.textContent = "screenshot";
+      button.textContent = t("drive.screenshot");
       button.addEventListener("click", () => openStillLightbox(stills));
       driveLinks.append(button);
     }
@@ -690,7 +821,7 @@ function fillDriveProjectPanel(item) {
         const cell = document.createElement("button");
         cell.type = "button";
         cell.className = "drive__video-cell";
-        cell.setAttribute("aria-label", `Expand video ${index + 1}`);
+        cell.setAttribute("aria-label", t("drive.expandVideo", { n: index + 1 }));
         const video = document.createElement("video");
         video.className = "drive__video";
         video.src = src;
@@ -713,7 +844,10 @@ function fillDriveProjectPanel(item) {
       const cell = document.createElement("button");
       cell.type = "button";
       cell.className = "drive__video-cell";
-      cell.setAttribute("aria-label", still.alt || `Expand screenshot ${index + 1}`);
+      cell.setAttribute(
+        "aria-label",
+        localized(still.alt) || t("drive.expandScreenshot", { n: index + 1 }),
+      );
       const img = document.createElement("img");
       img.className = "drive__video";
       img.src = still.src;
@@ -729,7 +863,7 @@ function fillDriveProjectPanel(item) {
       const shot = document.createElement("figure");
       shot.className = "drive__shot";
       const caption = document.createElement("figcaption");
-      caption.textContent = still.caption;
+      caption.textContent = localized(still.caption);
       shot.append(cell, caption);
       grid.append(shot);
     });
@@ -833,7 +967,7 @@ function ensureFlipClose(disk) {
   button = document.createElement("button");
   button.type = "button";
   button.className = "minidisc__flip-close js-flip-close";
-  button.setAttribute("aria-label", "Close player");
+  button.setAttribute("aria-label", t("player.close"));
   button.textContent = "×";
   button.addEventListener("click", (event) => {
     event.preventDefault();
@@ -947,12 +1081,12 @@ async function openDrive(disk) {
     node.classList.toggle("is-armed", node === card);
   });
 
-  driveCode.textContent = kind === "release" ? "" : item.index;
+  driveCode.textContent = kind === "release" ? "" : localized(item.index);
   driveCode.hidden = kind === "release";
   driveTitle.textContent = item.title;
   driveDescription.hidden = false;
   driveDescription.replaceChildren();
-  String(item.description)
+  String(localized(item.description))
     .split("\n")
     .forEach((line, index) => {
       if (index > 0) driveDescription.append(document.createElement("br"));
@@ -966,7 +1100,7 @@ async function openDrive(disk) {
   driveLaunch.dataset.release = kind === "release" ? itemKey : "";
   driveLaunch.textContent = item.download
     ? "download for macOS"
-    : item.launchLabel || "launch";
+    : item.launchLabel || t("drive.launch");
 
   if (kind === "project") {
     fillDriveProjectPanel(item);
@@ -999,7 +1133,7 @@ async function openDrive(disk) {
   if (kind === "release") {
     activeDisk?.setAttribute(
       "aria-label",
-      `Play ${item.title} on Bandcamp`,
+      t("release.play", { title: item.title }),
     );
   }
   if (driveLaunch.hidden) {
@@ -1079,7 +1213,7 @@ async function closeDrive() {
   if (disk.dataset.release && releases[disk.dataset.release]) {
     disk.setAttribute(
       "aria-label",
-      `Select ${releases[disk.dataset.release].title}`,
+      t("select", { title: releases[disk.dataset.release].title }),
     );
   }
 
@@ -1095,7 +1229,7 @@ async function closeDrive() {
   driveCode.hidden = false;
   driveDescription.hidden = false;
   if (driveHint) driveHint.hidden = true;
-  driveLaunch.textContent = "launch";
+  driveLaunch.textContent = t("drive.launch");
   delete driveLaunch.dataset.download;
   delete driveLaunch.dataset.url;
 }
@@ -1264,7 +1398,6 @@ const diskCarousel = document.querySelector(".disk-carousel");
 const diskGrid = document.querySelector(".disk-grid");
 const diskPrev = document.querySelector(".js-disk-prev");
 const diskNext = document.querySelector(".js-disk-next");
-const diskDots = document.querySelector(".js-disk-dots");
 let diskPage = 0;
 
 function diskProjects() {
@@ -1316,23 +1449,6 @@ function renderDiskCarousel() {
   diskCarousel.classList.toggle("is-paged", pages > 1);
   if (diskPrev) diskPrev.disabled = diskPage <= 0;
   if (diskNext) diskNext.disabled = diskPage >= pages - 1;
-  if (!diskDots) return;
-
-  diskDots.replaceChildren(
-    ...Array.from({ length: pages }, (_, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "disk-carousel__dot";
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-label", `Projects, page ${index + 1}`);
-      if (index === diskPage) button.setAttribute("aria-current", "true");
-      button.addEventListener("click", () => {
-        diskPage = index;
-        renderDiskCarousel();
-      });
-      return button;
-    }),
-  );
 }
 
 function setDiskPage(next) {
@@ -1359,6 +1475,65 @@ async function openProjectDisk(projectId) {
 
   openDrive(disk);
 }
+
+const diskViewport = diskCarousel?.querySelector(".disk-carousel__viewport");
+let swipeState = null;
+
+function onSwipeStart(event) {
+  if (
+    isMobile() ||
+    diskPageCount() < 2 ||
+    !hasEntered ||
+    activeDisk ||
+    isAnimatingDisk ||
+    isLaunching ||
+    (event.button !== undefined && event.button !== 0) ||
+    event.target.closest(".js-select")
+  ) {
+    return;
+  }
+
+  swipeState = {
+    pointerId: event.pointerId,
+    originX: event.clientX,
+    width: diskViewport.clientWidth,
+    dx: 0,
+  };
+  diskViewport.setPointerCapture?.(event.pointerId);
+  diskCarousel.classList.add("is-swiping");
+  event.preventDefault();
+}
+
+function onSwipeMove(event) {
+  if (!swipeState || event.pointerId !== swipeState.pointerId) return;
+
+  let dx = event.clientX - swipeState.originX;
+  const atStart = diskPage <= 0 && dx > 0;
+  const atEnd = diskPage >= diskPageCount() - 1 && dx < 0;
+  if (atStart || atEnd) dx *= 0.3;
+
+  swipeState.dx = dx;
+  diskGrid.style.setProperty("--drag-offset", `${dx}px`);
+}
+
+function onSwipeEnd(event) {
+  if (!swipeState || event.pointerId !== swipeState.pointerId) return;
+
+  const { dx, width } = swipeState;
+  swipeState = null;
+  diskViewport.releasePointerCapture?.(event.pointerId);
+  diskCarousel.classList.remove("is-swiping");
+  diskGrid.style.removeProperty("--drag-offset");
+
+  const threshold = Math.min(120, width * 0.12);
+  if (dx <= -threshold) setDiskPage(diskPage + 1);
+  else if (dx >= threshold) setDiskPage(diskPage - 1);
+}
+
+diskViewport?.addEventListener("pointerdown", onSwipeStart);
+diskViewport?.addEventListener("pointermove", onSwipeMove);
+diskViewport?.addEventListener("pointerup", onSwipeEnd);
+diskViewport?.addEventListener("pointercancel", onSwipeEnd);
 
 diskPrev?.addEventListener("click", () => setDiskPage(diskPage - 1));
 diskNext?.addEventListener("click", () => setDiskPage(diskPage + 1));

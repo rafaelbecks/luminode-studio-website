@@ -75,19 +75,20 @@
 
         <button class="continue-prompt js-enter" type="button">
           <span class="continue-prompt__cursor" aria-hidden="true">›</span>
-          (press any key to continue)
+          <span data-i18n="boot.prompt">(press any key to continue)</span>
         </button>
       </section>
 
       <section class="archive" aria-labelledby="archive-title" inert>
         <header class="archive__header">
           <div>
-            <p class="archive__index">LNS / ARCHIVE / LS-001—005</p>
+            <p class="archive__index" data-i18n="archive.index">LNS / ARCHIVE / LS-001—005</p>
             <h2 id="archive-title">
               <button
                 class="archive__brand js-home"
                 type="button"
                 aria-label="Return to the start screen"
+                data-i18n-attr="aria-label:nav.home"
               >
                 luminode studio
               </button>
@@ -98,6 +99,7 @@
               class="icon-button js-nav-music"
               href="/music"
               aria-label="Music"
+              data-i18n-attr="aria-label:nav.music"
             >
               <ion-icon name="disc-outline" aria-hidden="true"></ion-icon>
             </a>
@@ -105,6 +107,7 @@
               class="icon-button js-nav-engineering"
               href="/engineering"
               aria-label="Engineering"
+              data-i18n-attr="aria-label:nav.engineering"
             >
               <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
             </a>
@@ -112,6 +115,7 @@
               class="icon-button js-about"
               type="button"
               aria-label="What is Luminode Studio?"
+              data-i18n-attr="aria-label:nav.about"
             >
               <ion-icon name="prism-outline" aria-hidden="true"></ion-icon>
             </button>
@@ -121,7 +125,8 @@
         <div class="archive__intro">
         </div>
 
-        <div class="disk-carousel" aria-roledescription="carousel" aria-label="Creative projects">
+        <div class="disk-carousel" aria-roledescription="carousel" aria-label="Creative projects"
+              data-i18n-attr="aria-label:nav.projects">
           <div class="disk-carousel__viewport">
         <div class="disk-grid" role="list">
           <article class="project project--musgo" role="listitem">
@@ -235,19 +240,32 @@
 
         </div>
           </div>
-          <div class="disk-carousel__bar">
-            <button class="disk-carousel__nav js-disk-prev" type="button" aria-label="Previous projects">
-              <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-            </button>
-            <div class="disk-carousel__dots js-disk-dots" role="tablist" aria-label="Project pages"></div>
-            <button class="disk-carousel__nav js-disk-next" type="button" aria-label="Next projects">
-              <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-            </button>
-          </div>
+          <button
+            class="disk-carousel__nav disk-carousel__nav--prev js-disk-prev"
+            type="button"
+            aria-label="Previous projects"
+            data-i18n-attr="aria-label:carousel.prev"
+          >
+            <img src="/carousel-arrow.svg" alt="" width="8.36396" height="14.7279" />
+          </button>
+          <button
+            class="disk-carousel__nav disk-carousel__nav--next js-disk-next"
+            type="button"
+            aria-label="Next projects"
+            data-i18n-attr="aria-label:carousel.next"
+          >
+            <img src="/carousel-arrow.svg" alt="" width="8.36396" height="14.7279" />
+          </button>
         </div>
 
+        <p class="archive__tagline" data-i18n="archive.tagline">computation as a sensitive medium</p>
+
         <footer class="archive__footer">
-          <p>computation as a sensitive medium</p>
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button class="lang-switch__option" type="button" data-lang="es" lang="es">es</button>
+            <span aria-hidden="true">|</span>
+            <button class="lang-switch__option" type="button" data-lang="en" lang="en">en</button>
+          </div>
           <div class="archive__footer-end">
             <p>© <span class="js-year"></span> luminode studio</p>
             <button
@@ -256,6 +274,7 @@
               aria-label="Play interlude"
               aria-pressed="false"
               title="interlude #1"
+              data-i18n-attr="title:interlude.title"
             >
               <ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon>
             </button>
@@ -266,7 +285,7 @@
       <section class="music" aria-labelledby="music-title" inert>
         <header class="archive__header">
           <div>
-            <p class="archive__index">LNS / MUSIC / MD-001—004</p>
+            <p class="archive__index" data-i18n="music.index">LNS / MUSIC / MD-001—004</p>
             <h2 id="music-title">rafael dormido</h2>
           </div>
           <div class="archive__actions">
@@ -274,6 +293,7 @@
               class="icon-button js-nav-archive"
               href="/software"
               aria-label="Creative projects"
+              data-i18n-attr="aria-label:nav.projects"
             >
               <ion-icon name="save-outline" aria-hidden="true"></ion-icon>
             </a>
@@ -281,6 +301,7 @@
               class="icon-button js-nav-engineering"
               href="/engineering"
               aria-label="Engineering"
+              data-i18n-attr="aria-label:nav.engineering"
             >
               <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
             </a>
@@ -288,6 +309,7 @@
               class="icon-button js-about"
               type="button"
               aria-label="What is Luminode Studio?"
+              data-i18n-attr="aria-label:nav.about"
             >
               <ion-icon name="prism-outline" aria-hidden="true"></ion-icon>
             </button>
@@ -446,8 +468,14 @@
           </article>
         </div>
 
+        <p class="archive__tagline" data-i18n="music.tagline">improvisations and sequences</p>
+
         <footer class="archive__footer">
-          <p>improvisations and sequences</p>
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button class="lang-switch__option" type="button" data-lang="es" lang="es">es</button>
+            <span aria-hidden="true">|</span>
+            <button class="lang-switch__option" type="button" data-lang="en" lang="en">en</button>
+          </div>
           <div class="archive__footer-end">
             <p>
               <a
@@ -464,6 +492,7 @@
               aria-label="Play interlude"
               aria-pressed="false"
               title="interlude #1"
+              data-i18n-attr="title:interlude.title"
             >
               <ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon>
             </button>
@@ -474,13 +503,14 @@
       <section class="engineering" aria-labelledby="engineering-title" inert>
         <header class="archive__header engineering__header">
           <div>
-            <p class="archive__index">LNS / ENGINEERING / EN-001—006</p>
+            <p class="archive__index" data-i18n="eng.index">LNS / ENGINEERING / EN-001—006</p>
           </div>
           <div class="archive__actions">
             <a
               class="icon-button js-nav-archive"
               href="/software"
               aria-label="Creative projects"
+              data-i18n-attr="aria-label:nav.projects"
             >
               <ion-icon name="save-outline" aria-hidden="true"></ion-icon>
             </a>
@@ -488,6 +518,7 @@
               class="icon-button js-nav-music"
               href="/music"
               aria-label="Music"
+              data-i18n-attr="aria-label:nav.music"
             >
               <ion-icon name="disc-outline" aria-hidden="true"></ion-icon>
             </a>
@@ -495,32 +526,43 @@
               class="icon-button js-about"
               type="button"
               aria-label="What is Luminode Studio?"
+              data-i18n-attr="aria-label:nav.about"
             >
               <ion-icon name="prism-outline" aria-hidden="true"></ion-icon>
             </button>
           </div>
           <h2 id="engineering-title" class="engineering__title">
-            <span class="visually-hidden">Selected Engineering Work</span>
-            <pre class="engineering__ascii" aria-hidden="true">           _           _           _                    _                      _                                  _
-          | |         | |         | |                  (_)                    (_)                                | |
-  ___  ___| | ___  ___| |_ ___  __| |   ___ _ __   __ _ _ _ __   ___  ___ _ __ _ _ __   __ _  __      _____  _ __| | __
- / __|/ _ \ |/ _ \/ __| __/ _ \/ _` |  / _ \ '_ \ / _` | | '_ \ / _ \/ _ \ '__| | '_ \ / _` | \ \ /\ / / _ \| '__| |/ /
- \__ \  __/ |  __/ (__| ||  __/ (_| | |  __/ | | | (_| | | | | |  __/  __/ |  | | | | | (_| |  \ V  V / (_) | |  |   &lt;
- |___/\___|_|\___|\___|\__\___|\__,_|  \___|_| |_|\__, |_|_| |_|\___|\___|_|  |_|_| |_|\__, |   \_/\_/ \___/|_|  |_|\_\
-                                                   __/ |                                __/ |
-                                                  |___/                                |___/</pre>
+            <span class="visually-hidden" data-i18n="eng.title">Selected Engineering Work</span>
+            <pre class="engineering__ascii engineering__ascii--en" style="--cols: 237" aria-hidden="true">                      ░██                          ░██                      ░██                                     ░██                                          ░██                                                               ░██
+                      ░██                          ░██                      ░██                                                                                                                                                    ░██
+ ░███████   ░███████  ░██  ░███████   ░███████  ░████████  ░███████   ░████████     ░███████  ░████████   ░████████ ░██░████████   ░███████   ░███████  ░██░████ ░██░████████   ░████████    ░██    ░██    ░██  ░███████  ░██░████ ░██    ░██
+░██        ░██    ░██ ░██ ░██    ░██ ░██    ░██    ░██    ░██    ░██ ░██    ░██    ░██    ░██ ░██    ░██ ░██    ░██ ░██░██    ░██ ░██    ░██ ░██    ░██ ░███     ░██░██    ░██ ░██    ░██    ░██    ░██    ░██ ░██    ░██ ░███     ░██   ░██
+ ░███████  ░█████████ ░██ ░█████████ ░██           ░██    ░█████████ ░██    ░██    ░█████████ ░██    ░██ ░██    ░██ ░██░██    ░██ ░█████████ ░█████████ ░██      ░██░██    ░██ ░██    ░██     ░██  ░████  ░██  ░██    ░██ ░██      ░███████
+       ░██ ░██        ░██ ░██        ░██    ░██    ░██    ░██        ░██   ░███    ░██        ░██    ░██ ░██   ░███ ░██░██    ░██ ░██        ░██        ░██      ░██░██    ░██ ░██   ░███      ░██░██ ░██░██   ░██    ░██ ░██      ░██   ░██
+ ░███████   ░███████  ░██  ░███████   ░███████      ░████  ░███████   ░█████░██     ░███████  ░██    ░██  ░█████░██ ░██░██    ░██  ░███████   ░███████  ░██      ░██░██    ░██  ░█████░██       ░███   ░███     ░███████  ░██      ░██    ░██
+                                                                                                                ░██                                                                   ░██
+                                                                                                          ░███████                                                              ░███████</pre>
+            <pre class="engineering__ascii engineering__ascii--es" style="--cols: 203" aria-hidden="true">░██                                            ░██                    ░██                                    ░██                                  ░██                                        ░██
+                                                                                                             ░██                                                                             ░██
+░██░████████   ░████████  ░███████  ░████████  ░██ ░███████  ░██░████ ░██ ░██████       ░███████   ░███████  ░██  ░███████   ░███████   ░███████  ░██ ░███████  ░████████   ░██████    ░████████  ░██████
+░██░██    ░██ ░██    ░██ ░██    ░██ ░██    ░██ ░██░██    ░██ ░███     ░██      ░██     ░██        ░██    ░██ ░██ ░██    ░██ ░██    ░██ ░██    ░██ ░██░██    ░██ ░██    ░██       ░██  ░██    ░██       ░██
+░██░██    ░██ ░██    ░██ ░█████████ ░██    ░██ ░██░█████████ ░██      ░██ ░███████      ░███████  ░█████████ ░██ ░█████████ ░██        ░██        ░██░██    ░██ ░██    ░██  ░███████  ░██    ░██  ░███████
+░██░██    ░██ ░██   ░███ ░██        ░██    ░██ ░██░██        ░██      ░██░██   ░██            ░██ ░██        ░██ ░██        ░██    ░██ ░██    ░██ ░██░██    ░██ ░██    ░██ ░██   ░██  ░██   ░███ ░██   ░██
+░██░██    ░██  ░█████░██  ░███████  ░██    ░██ ░██ ░███████  ░██      ░██ ░█████░██     ░███████   ░███████  ░██  ░███████   ░███████   ░███████  ░██ ░███████  ░██    ░██  ░█████░██  ░█████░██  ░█████░██
+                     ░██
+               ░███████</pre>
           </h2>
         </header>
 
         <div class="engineering__main">
           <div class="engineering__intro">
-            <p>
+            <p data-i18n="eng.intro1">
               I'm a software engineer and creative technologist with over a
               decade of experience building software across education,
               industrial systems, music technology, healthcare, and interactive
               applications.
             </p>
-            <p>
+            <p data-i18n="eng.intro2">
               This selection highlights products and teams I've contributed to
               professionally.
             </p>
@@ -532,10 +574,10 @@
                 <img src="/brands/engineering/beacon.svg" alt="" />
               </div>
               <div class="work__copy">
-                <p class="work__domain">Education / AI</p>
+                <p class="work__domain" data-i18n="eng.beacon.domain">Education / AI</p>
                 <h3 class="work__name">Beacon <span>Stride, Inc.</span></h3>
-                <p class="work__role">Senior Software Engineer · April 2026–present</p>
-                <p class="work__text">
+                <p class="work__role" data-i18n="eng.beacon.role">Senior Software Engineer · April 2026–present</p>
+                <p class="work__text" data-i18n="eng.beacon.text">
                   Contributed to an LLM-powered K–12 tutoring platform serving
                   students, educators, guardians, and district administrators.
                   Built React and TypeScript interfaces for real-time tutoring,
@@ -560,10 +602,10 @@
                 <img src="/brands/engineering/scanreco.svg" alt="" />
               </div>
               <div class="work__copy">
-                <p class="work__domain">Industrial Systems / Connected Devices</p>
+                <p class="work__domain" data-i18n="eng.scanreco.domain">Industrial Systems / Connected Devices</p>
                 <h3 class="work__name">Scanreco</h3>
                 <p class="work__role">Senior Frontend Developer</p>
-                <p class="work__text">
+                <p class="work__text" data-i18n="eng.scanreco.text">
                   Contributed to tools for configuring industrial remote
                   controls, including a 3D model configurator, production file
                   generation, and a desktop application communicating with
@@ -587,10 +629,10 @@
                 <img src="/brands/engineering/elk.svg" alt="" />
               </div>
               <div class="work__copy">
-                <p class="work__domain">Music Technology / Audio Software</p>
+                <p class="work__domain" data-i18n="eng.elk.domain">Music Technology / Audio Software</p>
                 <h3 class="work__name">Elk Audio</h3>
-                <p class="work__role">Senior Frontend Developer · June 2022–August 2024</p>
-                <p class="work__text">
+                <p class="work__role" data-i18n="eng.elk.role">Senior Frontend Developer · June 2022–August 2024</p>
+                <p class="work__text" data-i18n="eng.elk.text">
                   Worked on a web-based audio streaming platform using React,
                   WebRTC, and Socket.IO, and developed a modular UI kit for
                   audio plugin interfaces. Built and maintained a cross-platform
@@ -614,10 +656,10 @@
                 <img src="/brands/engineering/thoughtworks.svg" alt="" />
               </div>
               <div class="work__copy">
-                <p class="work__domain">Consulting / Mobility</p>
+                <p class="work__domain" data-i18n="eng.thoughtworks.domain">Consulting / Mobility</p>
                 <h3 class="work__name">Thoughtworks</h3>
-                <p class="work__role">Senior Consultant Developer · Spain, hybrid · March 2021–May 2022</p>
-                <p class="work__text">
+                <p class="work__role" data-i18n="eng.thoughtworks.role">Senior Consultant Developer · Spain, hybrid · March 2021–May 2022</p>
+                <p class="work__text" data-i18n="eng.thoughtworks.text">
                   Contributed to a mobility platform for people with
                   disabilities, from the inception of a third-party insurance
                   integration through features on both the interface and the
@@ -641,10 +683,10 @@
                 <img src="/brands/engineering/akili.png" alt="" />
               </div>
               <div class="work__copy">
-                <p class="work__domain">Digital Therapeutics / Interactive Applications</p>
+                <p class="work__domain" data-i18n="eng.akili.domain">Digital Therapeutics / Interactive Applications</p>
                 <h3 class="work__name">Akili Interactive</h3>
                 <p class="work__role">E3 UI React Developer · Belatrix Software / Globant</p>
-                <p class="work__text">
+                <p class="work__text" data-i18n="eng.akili.text">
                   Contributed interface work for Akili's game-based digital
                   treatments. Built React Native screens for the iOS and Android
                   apps and React features for the web app, including
@@ -666,10 +708,10 @@
                 <img src="/brands/engineering/scene.svg" alt="" />
               </div>
               <div class="work__copy">
-                <p class="work__domain">Healthcare</p>
+                <p class="work__domain" data-i18n="eng.scene.domain">Healthcare</p>
                 <h3 class="work__name">Scene Health</h3>
-                <p class="work__role">Software Engineer · March 2020–March 2021</p>
-                <p class="work__text">
+                <p class="work__role" data-i18n="eng.scene.role">Software Engineer · March 2020–March 2021</p>
+                <p class="work__text" data-i18n="eng.scene.text">
                   Contributed to a medication-support platform for patients and
                   care teams — the company then known as emocha, now Scene
                   Health. Built React and React Native interfaces, GraphQL data
@@ -690,7 +732,12 @@
         </div>
 
         <footer class="archive__footer">
-          <p>selected professional work</p>
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button class="lang-switch__option" type="button" data-lang="es" lang="es">es</button>
+            <span aria-hidden="true">|</span>
+            <button class="lang-switch__option" type="button" data-lang="en" lang="en">en</button>
+          </div>
+          <p data-i18n="eng.footer">selected professional work</p>
           <div class="archive__footer-end">
             <p>© <span class="js-year"></span> luminode studio</p>
             <button
@@ -699,6 +746,7 @@
               aria-label="Play interlude"
               aria-pressed="false"
               title="interlude #1"
+              data-i18n-attr="title:interlude.title"
             >
               <ion-icon name="musical-notes-outline" aria-hidden="true"></ion-icon>
             </button>
@@ -709,7 +757,12 @@
     </main>
 
     <div class="drive" hidden>
-      <button class="drive__dismiss js-drive-dismiss" type="button" aria-label="Close">
+      <button
+        class="drive__dismiss js-drive-dismiss"
+        type="button"
+        aria-label="Close"
+        data-i18n-attr="aria-label:close"
+      >
         ×
       </button>
       <div class="drive__stage">
@@ -720,7 +773,7 @@
           <button class="drive__launch js-drive-launch" type="button">
             launch
           </button>
-          <p class="drive__hint js-drive-hint" hidden>tap the disc to listen</p>
+          <p class="drive__hint js-drive-hint" data-i18n="drive.hint" hidden>tap the disc to listen</p>
         </div>
         <div class="drive__copy">
           <p class="drive__description js-drive-description"></p>
@@ -734,26 +787,33 @@
     <dialog class="modal" id="about-modal" aria-labelledby="about-title">
       <div class="modal__window">
         <header class="modal__header">
-          <p id="about-title">What is Luminode Studio?</p>
-          <button class="modal__close" type="button" aria-label="Close">×</button>
+          <p id="about-title" data-i18n="about.title">What is Luminode Studio?</p>
+          <button
+            class="modal__close"
+            type="button"
+            aria-label="Close"
+            data-i18n-attr="aria-label:close"
+          >×</button>
         </header>
         <div class="modal__body modal__body--about">
           <div class="modal__copy">
-            <p>
+            <p data-i18n="about.p1">
               Luminode Studio is the creative practice of Rafael Becerra,
               exploring computational modes of perception.
             </p>
-            <p>
+            <p data-i18n="about.p2">
               Through software, sound, image and electronics,
               the practice investigates other ways of listening, seeing,
               remembering, navigating, composing, and inhabiting the world.
             </p>
-            <p>
+            <p data-i18n="about.p3">
               The projects develop as sensitive exercises in exploration:
               devices, works, tools, experiments, and systems that make it
-              possible to think by making. They move between art, research,
-              technology, and design, without needing to belong entirely to
-              any one of these fields.
+              possible to think by making.
+            </p>
+            <p data-i18n="about.p4">
+              They move between art, research, technology, and design,
+              without needing to belong entirely to any one of these fields.
             </p>
           </div>
           <figure class="modal__portrait">
@@ -769,7 +829,11 @@
               />
             </picture>
           </figure>
-          <nav class="modal__socials" aria-label="Social links">
+          <nav
+            class="modal__socials"
+            aria-label="Social links"
+            data-i18n-attr="aria-label:about.socials"
+          >
             <a
               href="https://www.youtube.com/rafabece"
               target="_blank"
@@ -816,12 +880,18 @@
       </div>
     </dialog>
 
-    <dialog class="video-lightbox" id="video-lightbox" aria-label="Video player">
+    <dialog
+      class="video-lightbox"
+      id="video-lightbox"
+      aria-label="Video player"
+      data-i18n-attr="aria-label:lightbox.label"
+    >
       <div class="video-lightbox__shell">
         <button
           class="video-lightbox__close js-video-lightbox-close"
           type="button"
           aria-label="Close"
+          data-i18n-attr="aria-label:close"
         >
           ×
         </button>
@@ -830,6 +900,7 @@
             class="video-lightbox__nav video-lightbox__nav--prev js-video-lightbox-prev"
             type="button"
             aria-label="Previous video"
+            data-i18n-attr="aria-label:lightbox.prev"
           >
             ‹
           </button>
@@ -846,6 +917,7 @@
             class="video-lightbox__nav video-lightbox__nav--next js-video-lightbox-next"
             type="button"
             aria-label="Next video"
+            data-i18n-attr="aria-label:lightbox.next"
           >
             ›
           </button>
@@ -856,7 +928,7 @@
     </dialog>
 
     <div class="launch-status" role="status" aria-live="assertive">
-      <span>mounting disk</span>
+      <span data-i18n="launch.status">mounting disk</span>
       <strong class="js-launch-name"></strong>
       <i aria-hidden="true"></i>
     </div>
