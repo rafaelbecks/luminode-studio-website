@@ -145,7 +145,7 @@ const es = {
   "about.p1":
     "Luminode Studio es la práctica creativa de Rafael Becerra, que explora modos computacionales de percepción.",
   "about.p2":
-    "A través de software, sonido, imagen y electrónica, la práctica investigo otras formas de escuchar, ver, recordar, navegar, componer y habitar el mundo.",
+    "A través de software, sonido, imagen y electrónica, investigo otras formas de escuchar, ver, recordar, navegar, componer y habitar el mundo.",
   "about.p3":
     "Los proyectos se desarrollan como ejercicios sensibles de exploración: dispositivos, obras, herramientas, experimentos y sistemas que permiten pensar haciendo.",
   "about.p4":
