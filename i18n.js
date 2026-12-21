@@ -58,28 +58,85 @@ const es = {
   "eng.footer": "trabajo profesional seleccionado",
 
   "eng.beacon.domain": "Educación / IA",
-  "eng.beacon.role": "Senior Software Engineer · abril de 2026–actualidad",
-  "eng.beacon.text":
-    "Contribuí a una plataforma de tutorías K–12 impulsada por LLM para estudiantes, docentes, familias y administradores de distrito. Construí interfaces en React y TypeScript para tutorías en tiempo real, carga de imágenes, entrada matemática con OCR, cierre de sesiones y escritura asistida por IA. Implementé flujos de seguridad de contenido y moderación para texto e imágenes, junto con herramientas administrativas y servicios de backend.",
+  "eng.beacon.role": "Senior Software Engineer",
+  "eng.beacon.summary":
+    "Una plataforma de tutorías K–12 impulsada por LLM para estudiantes, docentes, familias y administradores de distrito.",
+  "eng.beacon.p1":
+    "Construí interfaces en React y TypeScript para tutorías en tiempo real, cierre de sesiones y escritura asistida por IA.",
+  "eng.beacon.p2": "Sumé carga de imágenes y entrada matemática con OCR.",
+  "eng.beacon.p3":
+    "Implementé flujos de seguridad de contenido y moderación para texto e imágenes.",
+  "eng.beacon.p4":
+    "Contribuí a herramientas administrativas y servicios de backend.",
+  "eng.beacon.shot": "Interfaz de chat de tutoría de Beacon",
+
   "eng.scanreco.domain": "Sistemas industriales / Dispositivos conectados",
-  "eng.scanreco.text":
-    "Contribuí a herramientas para configurar controles remotos industriales, entre ellas un configurador de modelos 3D, la generación de archivos de producción y una aplicación de escritorio que se comunica con hardware externo por Bluetooth Low Energy. También trabajé en flujos de comunicación con dispositivos mediante BLE, UART y compresión LZ4.",
+  "eng.scanreco.summary":
+    "Modulate, la herramienta de escritorio de Scanreco para el servicio técnico del sistema de control remoto industrial G6, junto con el configurador 3D para diseñar transmisores y receptores a medida.",
+  "eng.scanreco.p1":
+    "Desarrollé funcionalidades en la app de escritorio Modulate (Electron) para configurar parámetros, leer diagnósticos y actualizar hardware G6 por Bluetooth Low Energy.",
+  "eng.scanreco.p2":
+    "Trabajé en flujos de comunicación con dispositivos por BLE y UART, con compresión LZ4.",
+  "eng.scanreco.p3":
+    "Construí el configurador interactivo de modelos 3D para la familia de controles G6.",
+  "eng.scanreco.p4":
+    "Generé archivos de producción directamente a partir de cada configuración de hardware.",
+  "eng.scanreco.shot":
+    "App de escritorio Scanreco Modulate conectada a un transmisor y receptor G6",
+
   "eng.elk.domain": "Tecnología musical / Software de audio",
-  "eng.elk.role": "Senior Frontend Developer · junio de 2022–agosto de 2024",
-  "eng.elk.text":
-    "Trabajé en una plataforma web de streaming de audio con React, WebRTC y Socket.IO, y desarrollé un kit de UI modular para interfaces de plugins de audio. Construí y mantuve una aplicación de escritorio multiplataforma en Electron que integraba interfaces, servicios locales y herramientas de procesamiento de audio mediante gRPC y WebSockets.",
+  "eng.elk.role": "Senior Frontend Developer",
+  "eng.elk.summary":
+    "Elk LIVE, una plataforma para que músicos ensayen y toquen juntos a distancia en tiempo real, junto con las herramientas alrededor del software de audio de Elk.",
+  "eng.elk.p1":
+    "Construí la plataforma web de streaming de audio con React, WebRTC y Socket.IO.",
+  "eng.elk.p2":
+    "Desarrollé un kit de UI modular para interfaces de plugins de audio.",
+  "eng.elk.p3":
+    "Construí y mantuve una aplicación de escritorio multiplataforma en Electron.",
+  "eng.elk.p4":
+    "Conecté interfaces, servicios locales y herramientas de procesamiento de audio mediante gRPC y WebSockets.",
+  "eng.elk.shot": "Elk LIVE en un iPad junto al hardware de Elk",
+
   "eng.thoughtworks.domain": "Consultoría / Movilidad",
   "eng.thoughtworks.role":
-    "Senior Consultant Developer · España, híbrido · marzo de 2021–mayo de 2022",
-  "eng.thoughtworks.text":
-    "Contribuí a una plataforma de movilidad para personas con discapacidad, desde el inicio de una integración con una aseguradora externa hasta funcionalidades de interfaz y de backend. El trabajo se enmarcaba en una arquitectura de microservicios e incluía el camino a producción, pipelines de eventos y una interfaz pensada desde la accesibilidad.",
+    "Senior Consultant Developer · España, híbrido",
+  "eng.thoughtworks.summary":
+    "Trabajé como consultor para Thoughtworks en un proyecto de una plataforma de movilidad para personas con discapacidad, sobre una arquitectura de microservicios.",
+  "eng.thoughtworks.p1":
+    "Llevé una integración con una aseguradora externa desde el inicio hasta producción.",
+  "eng.thoughtworks.p2":
+    "Entregué funcionalidades tanto en la interfaz como en el backend.",
+  "eng.thoughtworks.p3":
+    "Trabajé en el camino a producción y en pipelines de eventos.",
+  "eng.thoughtworks.p4":
+    "Construí una interfaz pensada desde la accesibilidad.",
+  "eng.thoughtworks.shot":
+    "Una persona en silla de ruedas subiendo a un vehículo adaptado por una rampa",
+
   "eng.akili.domain": "Terapias digitales / Aplicaciones interactivas",
-  "eng.akili.text":
-    "Contribuí a la interfaz de los tratamientos digitales basados en videojuegos de Akili. Construí pantallas en React Native para las apps de iOS y Android y funcionalidades en React para la app web, incluidos flujos conectados a APIs y animaciones dentro del producto.",
+  "eng.akili.summary":
+    "ADHD Insight, la app móvil complementaria que permite a las familias registrar conductas y seguir tendencias a lo largo del tiempo junto con los tratamientos digitales de Akili para el TDAH.",
+  "eng.akili.p1":
+    "Construí pantallas en React Native para la app Insight en iOS y Android.",
+  "eng.akili.p2":
+    "Conecté flujos con APIs para el seguimiento del progreso del tratamiento.",
+  "eng.akili.p3": "Sumé animaciones dentro del producto.",
+  "eng.akili.p4": "Construí funcionalidades en React para la app web.",
+  "eng.akili.shot":
+    "Pantallas de la app ADHD Insight con gráficos de tendencias, evaluaciones y calendario",
+
   "eng.scene.domain": "Salud",
-  "eng.scene.role": "Software Engineer · marzo de 2020–marzo de 2021",
-  "eng.scene.text":
-    "Contribuí a una plataforma de acompañamiento de la medicación para pacientes y equipos de atención, de la empresa entonces llamada emocha y hoy Scene Health. Construí interfaces en React y React Native, flujos de datos con GraphQL y servicios serverless para el seguimiento de tratamientos y el acceso de centros.",
+  "eng.scene.role": "Software Engineer",
+  "eng.scene.summary":
+    "Una plataforma de acompañamiento de la medicación donde pacientes graban videos de seguimiento y equipos de atención acompañan su tratamiento. La empresa se llamaba entonces emocha.",
+  "eng.scene.p1":
+    "Construí interfaces en React y React Native para pacientes y equipos de atención.",
+  "eng.scene.p2": "Construí flujos de datos con GraphQL.",
+  "eng.scene.p3":
+    "Desarrollé servicios serverless para el seguimiento de tratamientos y el acceso de centros.",
+  "eng.scene.shot":
+    "Pantallas de la app móvil de emocha para registros en video",
 
   "drive.hint": "toca el disco para escuchar",
   "launch.status": "montando disco",
